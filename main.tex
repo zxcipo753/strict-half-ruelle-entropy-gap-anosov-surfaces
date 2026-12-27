@@ -1,0 +1,1613 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[textwidth=6.25in,textheight=9in,centering,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={A strict half-Ruelle entropy gap on closed Anosov surfaces},
+ pdfauthor={Qian Peng and Peiwei Wu},
+ pdfkeywords={Anosov geodesic flow, quantum limits, entropy, logarithmic quasimodes}}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{corollary}{Corollary}
+\newtheorem*{geometric}{Geometric lemma}
+\newtheorem*{moment}{Fourth moment lemma}
+\newtheorem*{reduction}{Local reduction}
+\newtheorem*{porous}{Porosity lemma}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.8em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\title{\vspace{-1.8em}\Large\bfseries A strict half-Ruelle entropy gap\\[2pt] on closed Anosov surfaces}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+On a smooth closed surface with Anosov geodesic flow, the entropy of every quantum limit exceeds half its mean positive Lyapunov exponent by a constant depending only on the metric. The same conclusion holds for normalized Laplace quasimodes with residual at most $b_g h/\log(1/h)$ at unit energy, for some $b_g>0$. We use the difference of the two Riccati slopes to normalize expansion without a curvature sign condition. Near equality, two couplings of observations on logarithmic time intervals force complementary growth rates at opposite endpoints. A porosity estimate for the transverse area density and two applications of a fourth moment estimate rule out these rates.
+\end{abstract}
+
+\section*{Introduction}
+Let $(M,g)$ be a smooth closed Riemannian surface whose unit-speed geodesic flow $G^t$ on $Y=S^*M$ is Anosov.
+Write $E^u$ for its unstable line.
+We use natural logarithms and take $-\Delta_g\ge0$. For an invariant probability $\mu$ put
+\[
+ D_\mu=\int_Y\log |\det(dG^1_z|_{E^u_z})|\,d\mu(z).
+\]
+Changing the continuous positive density on the line adds a coboundary to the integrand.
+Thus $D_\mu$ is intrinsic and equals the mean positive Lyapunov exponent.
+
+\begin{theorem}
+There are constants $e_g,\varepsilon_g>0$ depending only on the metric with the following property.
+Let $h\downarrow0$ and let $u_h\in H^2(M;\mathbb C)$ satisfy
+\[
+ \|u_h\|_{L^2(M)}=1,\qquad
+ \|(-h^2\Delta_g-1)u_h\|_{L^2(M)}=o\!\left(\frac{h}{\log(1/h)}\right).
+\]
+Then every semiclassical measure $\mu$ of the sequence satisfies
+\[
+ h_{\mathrm{KS}}(\mu,G^1)\ \ge\ (\tfrac12+e_g)D_\mu
+                      \ \ge\ \tfrac12D_\mu+\varepsilon_g . \tag{1}\label{eq:1}
+\]
+\end{theorem}
+Here a semiclassical measure is a subsequential limit of expectations against compactly supported smooth phase-space symbols.
+It is an invariant probability on $Y$.
+
+For an eigenfunction with $-\Delta_g u=\lambda^2u$ one takes $h=\lambda^{-1}$.
+The estimate concerns the entropy of the entire measure.
+It imposes no separate inequality on each ergodic component.
+The gap is uniform over sequences for the fixed metric, with no assumption on the sign of the Gaussian curvature.
+Section~9 gives a positive admissible coefficient at the scale $h/\log(1/h)$.
+
+\subsection*{The equality problem}
+Ruelle's inequality gives $h_\mu(G^1)\le D_\mu$ \cite{Ru}.
+Here and below $h_\mu(G^1)$ denotes Kolmogorov--Sinai entropy.
+The lower bound problem for eigenfunctions goes back to the entropy estimates of Anantharaman \cite{A} and Anantharaman and Nonnenmacher \cite{AN}.
+On a surface the estimate involving the maximal expansion rate $\Lambda_{\max}=\lim_{t\to\infty} t^{-1}\log\sup_Y\|dG^t\|$ has the form $D_\mu-\Lambda_{\max}/2$.
+It falls short of $D_\mu/2$ by $(\Lambda_{\max}-D_\mu)/2$ \cite[formulas (6) and (9)]{AKN}.
+Rivi\`ere proved the half bound for eigenfunctions on Anosov surfaces \cite[Theorem~1.2]{R1}.
+Our earlier work \cite[Theorem~1]{half} establishes the half bound in arbitrary dimension under the residual hypothesis above.
+We derive that bound anew in the surface setting in Section~3.2.
+
+Even full support, as obtained for quantum limits by Dyatlov, Jin and Nonnenmacher \cite{DJN}, is compatible with equality among invariant probabilities.
+Write $L_0$ for Liouville probability and $\delta_\gamma$ for normalized arclength along a closed orbit.
+Set $a=D_{L_0}$ and $b=D_{\delta_\gamma}$.
+By Pesin's formula and affineness of entropy,
+\[
+ \mu_*=\frac{bL_0+a\delta_\gamma}{a+b}
+ \qquad\Longrightarrow\qquad
+ h_{\mu_*}(G^1)=\frac{ab}{a+b}=\frac12 D_{\mu_*}.
+\]
+This measure has full support.
+What prevents quantum limits from even approaching equality?
+
+Cohen and Dyatlov have announced a strict improvement for compact hyperbolic surfaces \cite{CD}.
+Their nonlinear uncertainty principle \cite{NUP} motivates our use of a fourth moment on two separated intervals.
+Related couplings and sumset estimates in higher-dimensional real hyperbolic space appear in \cite{PW,WP}.
+Our starting point is the argument of our unpublished manuscript \emph{A strict entropy gap for quantum limits on a negatively curved surface}.
+In variable curvature the transverse density may lack a classical second derivative. When curvature changes sign, an unstable Jacobi field may also shorten.
+We give the arguments for both points here, independently of the preceding entropy bounds.
+
+\subsection*{Outline of the proof}
+\emph{Normalization.} Half the difference of the Riccati slopes is positive. We change time by a smooth approximation to this rate and reweight the state by its square root. Working from the midpoint of an observation interval keeps both symbol and wave derivatives below the critical exponent $1/2$ (Sections~1--2).
+
+\emph{Equality.} We record the cost of describing an orbit as a function of time. At equality a coupling of forward and backward observations makes the limiting functions complementary. A second coupling gives a pair with common initial slope $p>0$ and final forward slope $1-p$ (Sections~3--4).
+
+\emph{Geometry.} The absolute mixed derivative of the transition phase is the transverse area density $J$. Even the Fourier grid in Section~6 has $J>0$. To obtain holes in the level sets of differences of $\log J$, we use a contact integral for smooth weak planes and a normalization of transverse shear in the nonsmooth case (Section~5).
+
+\emph{Expansion.} A fourth moment gives small sums for many multipliers. Reversing the variables and applying Shmerkin's inverse theorem to the porous sets separates the multipliers. The expansion theorem of He then forces slope one up to the endpoint, contradicting the final slope $1-p$ (Sections~6--8).
+
+We assume $M$ connected and oriented until Section~8.1.
+
+\section{A positive rate and observations at the midpoint}
+
+\subsection{Two invariant graphs and a positive rate}
+
+Identify tangent and cotangent vectors by the metric.
+Let $X$ generate $G^t$, and let $\vartheta$ be the canonical contact form on $Y$, with $\vartheta(X)=1$ and $\iota_X d\vartheta=0$.
+Put $dV=\vartheta\wedge d\vartheta$ and $dL_0=dV/\int_Y dV$.
+For a smooth one-form $\beta$ we have
+\[
+ \int_Y\beta(X)\,dV=\int_Y\beta\wedge d\vartheta=\int_Y\vartheta\wedge d\beta . \tag{2a}\label{eq:2a}
+\]
+The first identity follows by contraction with $X$, the second by Stokes.
+In particular the first integral vanishes for a closed form.
+
+The Anosov lines $E^u,E^s$ are in $\ker\vartheta$ by invariance and contraction in one time direction.
+They are $C^{1,\gamma}$ for every $0<\gamma<1$ by Hurder and Katok \cite[Theorem~3.1]{HK} applied to the smooth volume-preserving three-dimensional flow with invariant contact form.
+Equivalently one can intersect the weak planes with the contact plane.
+We use the stable manifold theorem for uniform smoothness of the individual plaques and continuity of their spatial jets, and the Hopf ergodicity theorem for the smooth invariant volume.
+In particular a full-volume set has dense forward and backward semiorbits, remaining dense after any finite initial segment.
+
+In the horizontal and vertical perpendicular frame $(H,V_0)$, using the positive rotation of the velocity by $\pi/2$, the differential of the flow evolves Jacobi data $(j,k)$ by $j'=k$, $k'=-Kj$.
+Here $K$ is the Gaussian curvature at the moving point.
+Either invariant line defines a $C^1$ angle $\theta:Y\to\mathbb R/\pi\mathbb Z$ measured from $H$.
+Along the flow,
+\[
+ X\theta=\frac{jk'-kj'}{j^2+k^2}
+          =-K\cos^2\theta-\sin^2\theta .
+\]
+This is at most $-1/2$ on a fixed neighborhood of the vertical direction since $K$ is bounded.
+Take a nonnegative smooth bump $b$ there, positive at the vertical.
+The pullback of $b(\theta)d\theta$ has zero mean on $X$ by \eqref{eq:2a}.
+This application for a $C^1$ circle-valued map follows by smooth $C^1$ approximation, for example by smoothing an embedding into the unit circle and normalizing.
+If the line were vertical at any point, the integrand would be negative on an open set and nonpositive everywhere.
+Full support excludes this.
+This gives both graph assertions directly.
+For the alternative index-form argument see \cite[Section~2]{half}.
+
+Write $r_+,r_-$ for the finite slopes of $E^u,E^s$, respectively.
+Their difference $D_0$ never vanishes by transversality.
+In fact $D_0>0$.
+Along a ray start the two horizontal components at $1$.
+They are $j_\pm(t)=\exp\int_0^t r_\pm(G^s z)\,ds$, by invariance and the graph property.
+Their ratio grows at least as $C^{-1}e^{2\lambda t}$ for some $\lambda>0$ by Anosov expansion and contraction, since the slopes are uniformly bounded.
+A negative difference anywhere would remain negative along that entire orbit and make the ratio decrease.
+Thus
+\[
+ D_0=r_+-r_->0,\quad \rho=D_0/2,\quad
+ 0<\rho_*:=\min_Y\rho\le\rho\le\rho^*:=\max_Y\rho<\infty .
+\]
+Use the frame $e_\pm=(H+r_\pm V_0)/\sqrt{D_0}$.
+The absolute pairing by $d\vartheta$ is one.
+The Riccati equations $Xr_\pm=-r_\pm^2-K$ give $X\log D_0=-(r_++r_-)$.
+The multiplier of $e_\pm$ is $j_\pm(t)\sqrt{D_0(G^t z)/D_0(z)}$.
+Consequently
+\[
+ dG^t e_\pm(z)=\exp\left(\pm\int_0^t\rho(G^s z)\,ds\right)e_\pm(G^t z),
+ \qquad \mu(\rho)=D_\mu . \tag{2}\label{eq:2}
+\]
+In particular a multiplicative gain $e_g$ yields \eqref{eq:1} with $\varepsilon_g=e_g\rho_*$.
+Neither individual slope needs a prescribed sign.
+
+\paragraph{A Jacobi field in mixed curvature.} Take
+\[
+ \rho(t)=1+\tfrac12\sin(8t),\quad B(t)=t+(1-\cos(8t))/16,
+ \qquad j_\pm=\rho^{-1/2}e^{\pm B}.
+\]
+The two solutions have Wronskian $j_+j'_--j'_+j_-=-2$, and the common Jacobi coefficient and slopes are
+\[
+ K=-\rho^2+\frac{\rho''}{2\rho}-\frac{3(\rho')^2}{4\rho^2},
+ \qquad r_\pm=-\frac{\rho'}{2\rho}\pm\rho .
+\]
+For example $K(0)=-13$ and $K(3\pi/16)=127/4$.
+At time zero both slopes are negative, while at time $\pi/8$ both are positive.
+Nevertheless $r_+-r_-=2\rho\ge1$ and the balanced multipliers are exactly $e^{\pm(B(t)-B(s))}$.
+This is a local model along a meridian of $dt^2+j_+(t)^2dw^2$.
+It illustrates why signs of individual slopes would be an invalid hypothesis.
+For actual closed Anosov examples with positive curvature somewhere see Donnay and Pugh \cite[Theorem~A]{DP} on embedded surfaces.
+At a point farthest from a fixed origin the enclosing sphere forces positive Gaussian curvature.
+
+\subsection{Normalization and order of limits}
+
+Put $L=\log(1/h)$.
+By the spectral theorem a smooth compactly supported spectral cutoff equal to one near energy one changes the states by $o(h/L)$.
+Elliptic localization gives a probability on $Y$, and the commutator with a fixed order-zero test divided by $h$ gives flow invariance.
+Suppose the multiplicative assertion in \eqref{eq:1} fails.
+At each integer $j\ge1$ choose a realizing sequence and a limit $\mu_j$ on this same metric with $h_{\mu_j}(G^1)/D_{\mu_j}<1/2+1/j$.
+Pass to the realizing subsequence and suppress $j$ for now.
+
+The clock, block duration, window fractions and finite test partitions at stage $j$ are all fixed before letting $h\to0$.
+We first form limiting laws and couplings at each stage.
+We then take $j\to\infty$, and use a pair in the limiting support to select a diagonal sequence of small parameters.
+The phase charts and the geometric constants in \eqref{eq:23} belong to the original metric throughout.
+
+Take $\delta=\delta_j\downarrow0$ and a fixed smooth positive $c=c_j$ with $1-\delta<\rho/c<1+\delta$.
+Let $\varphi_t$ have generator $X/c$.
+Its invariant law corresponding to $\mu=\mu_j$ and its entropy are
+\[
+ \nu=c\mu/\mu(c),\qquad h_\nu(\varphi_1)=h_\mu(G^1)/\mu(c) . \tag{3}\label{eq:3}
+\]
+Apply Abramov's suspension formula \cite{Ab} (see also \href{https://arxiv.org/pdf/1209.6542\#page=11}{Proposition~2.14 and the discussion following it in \textup{arXiv:1209.6542}}) to the suspension over $(Y,G^1,\mu)$ with roof $\int_0^1 c(G^s z)\,ds$.
+This roof has mean $\mu(c)$.
+Send the point at height $u=\int_0^s c(G^v z)\,dv$, $0\le s<1$, to $(G^s z,s\bmod 1)$.
+This identifies the normalized suspension law with $\nu$ times uniform circle measure, since $du=c(G^s z)\,ds$ and $\mu$ is flow invariant.
+
+The resulting flow is a circle extension of $\varphi_t$.
+It translates the circle by the amount of original geodesic time elapsed, which depends only on the base and the duration.
+Its relative entropy is zero.
+Conditional on the base, $n$ successive observations of a partition into $k$ arcs cut the initial circle into at most $kn+1$ pieces.
+Refine such arc partitions together with the base to generate the full space.
+Thus the entropy of the suspension equals that of $\varphi_1$ by the relative entropy formula.
+This proves \eqref{eq:3} without any ergodicity assumption.
+
+Weak leaves are unchanged.
+Modulo the flow line \eqref{eq:2} gives forward transverse expansion between $e^{(1-\delta)t}$ and $e^{(1+\delta)t}$ and the reciprocal contraction for the other line.
+The flow direction in the frame $X/c$ is fixed.
+If $\varphi_t(z)=G^{s}z$, then $t=\int_0^s c(G^u z)\,du$.
+Differentiation at fixed $t$ gives
+\[
+ d_z\varphi_t(w)=d_zG^s(w)-
+   (X/c)(G^s z)\int_0^s dc_{G^u z}\big(d_zG^u(w)\big)\,du.
+\]
+For $w=e_-$ and positive time the integral is uniformly bounded by exponential decay.
+For $w=e_+$ the integral is bounded by a constant times the final multiplier, using $\rho\ge\rho_*$.
+The roles reverse in negative time.
+Consequently
+\[
+ \|d\varphi_{\pm t}\|\le C_c e^{(1+\delta)t},\qquad
+ \|d\varphi_{\pm t}|_{T W^{ws/wu}}\|\le C_c \quad(t\ge0), \tag{4}\label{eq:4}
+\]
+using the forward weak stable or backward weak unstable tangent respectively.
+The time change is Anosov.
+For instance the contracting line in each weak plane is the graph obtained by canceling the integral of its shear to infinite contracting time.
+The remaining tail decays at the contracting rate.
+This also gives the transverse exponential bounds up to fixed factors on the true strong lines.
+
+To implement the clock, take a positive self-adjoint elliptic order-zero operator $C$ with principal symbol $\sqrt c$ on $Y$, equal to one outside a compact annulus at symbol level, with uniformly bounded inverse for small $h$.
+A positive smooth extension and symmetric quantization suffice by sharp G\aa{}rding.
+Choose a real smooth bounded $p_0(s)$ equal to $\sqrt{s}-1$ near $1$, constant nonzero at large $s$, with unique zero at $1$ on $[0,\infty)$ and $|p_0(s)|\lesssim|s-1|$.
+Use
+\[
+ Q=C^{-1}p_0(-h^2\Delta_g)C^{-1},\quad U(t)=e^{-itQ/h},
+ \quad v=Cu_h/\|Cu_h\|.
+\]
+Its real principal symbol $q$ has zero shell $Y$, and its Hamiltonian flow $\Psi_t$ restricts there to $\varphi_t$.
+We have $\|Qv\|=o(h/L)$, $U(t)v=v+o(1)$ uniformly on $|t|\le 2L$, and $v$ has limit $\nu$.
+These assertions use smooth functional calculus and the spectral theorem.
+
+For a sufficiently small fixed invariant band $|q|\le d_c$,
+\[
+             \|d^k\Psi_{\pm t}\|\le C_{k,c}e^{k(1+3\delta)t},
+                       \qquad k\ge1,\quad t\ge0. \tag{5}\label{eq:5}
+\]
+Indeed on $Y$ add the conserved normal coordinate $q$ to the tangential variational equation.
+Its column is bounded by integrating \eqref{eq:4} against a bounded source.
+Choose a fixed large time so the derivative bound at this time in either sign fits strictly under $e^{(1+2\delta)t}$.
+Use compactness and continuity to extend to the band and iterate, allowing a bounded last interval.
+Higher derivatives follow from the variational equations, integrating products of total order $k$ against the first derivative bound.
+Equivalently one can iterate the fixed-time maps and sum a geometric series.
+All band and smoothness constants may depend on the stage.
+
+\subsection{Describing an orbit in fixed blocks}
+
+Fix a small Bowen diameter, allowed to depend on $c$.
+For large integer $T$ there is a finite cover by sets controlling the trajectory up to time $T$ to this diameter, a probability vector $(p_i)$ of strictly positive entries, and a smooth function $a$ on $Y$ such that
+\[
+ 0\le a\le 1+\delta+o_T(1),\quad
+ \nu(a)\le h_\nu(\varphi_1)+o_T(1),\quad
+ \forall z\ \exists i:\ z\in C_i,\ -\log p_i\le Ta(z). \tag{6}\label{eq:6}
+\]
+Here and below such stage errors can be made at most $1/j$ by choice of $T$.
+To see this, partition into small sets with $\nu$-null boundaries controlling one further unit of flow.
+Give each positive length-$T$ name of probability $p$ weight $p/2$.
+Distribute the other half equally on a supplementary cover of size $N\le C_c e^{(1+\delta)T}$.
+For the latter use finitely many small product charts, mesh the coordinate labeling weak stable plaques at spacing $c_0e^{-(1+\delta)T}$ and take the other coordinates at sufficiently small fixed spacing.
+Use \eqref{eq:4} along plaques and across them.
+With $c_*=\log(2N)/T$, subtract from $c_*$ the quantities $(c_*-\log(2/p)/T)_+$ times disjoint smooth bumps on the name interiors, equal to one on cores missing a total mass at most $1/T$.
+The resulting function has the desired covering property.
+Its expectation is at most the name entropy divided by $T$ plus $(\log 2+c_*)/T$.
+The entropy of these names divided by $T$ tends to the entropy rate of this fixed partition, at most $h_\nu(\varphi_1)$.
+This proves \eqref{eq:6}.
+
+By the regularity in Section~1.1, local product coordinates on transversals can be taken $C^{1,\alpha}$ for every $\alpha<1$ by integrating the line fields there.
+All endpoint coordinates below are fixed coordinates for the original flow.
+
+Extend $a$ smoothly to the band preserving the bounds.
+With $b_z(s)=a(\Psi_{mT}z)$ for $mT\le Ls<(m+1)T$, put
+\[
+ F_z(t)=\int_0^t b_z(s)\,ds,\qquad G_z(t)=\int_{-t}^0 b_z(s)\,ds.
+\]
+The letter $G$ with a subscript here denotes a path.
+The geodesic flow has a superscript.
+
+We record the covering consequence precisely.
+In a small initial chart let $Y_h$ consist of forward labels $y$ of points whose paths $F$ are within $\omega$ of $f$ in supremum norm up to $r\le1$.
+For $0\le u\le v'\le r$,
+\[
+ N_{h^{v'}}(Y_h\cap B(z,h^u))
+ \le C_{c,T}h^{-[f(v')-f(u)]-2\omega-O(\delta)} . \tag{7}\label{eq:7}
+\]
+$N_s$ denotes covering by intervals of radius $s$.
+There is a backward version for $G$ and the labels $x$ of weak unstable plaques.
+
+To account for the nonuniform rates, split the initial $O(h^u)$ range into intervals of length $c_0 h^{(1+\delta)u}$ and the weak plaque coordinates into fixed small pieces.
+There are $O_c(h^{-\delta u})$ pieces.
+Within each piece points stay close to time $uL$ by \eqref{eq:4}.
+Equal strings of labels from \eqref{eq:6} on the blocks meeting $[uL,v'L]$ ensure continued closeness to $v'L$.
+
+Two trajectories staying sufficiently close through $s$ have initial forward labels at distance at most $C_c e^{-(1-\delta)s}$.
+Indeed intersect the local strong unstable arc of the first with the local weak stable plaque of the second.
+This intersection stays close to the second by \eqref{eq:4} and local product continuity.
+Its arc from the first cannot exit a fixed small intrinsic radius, since at first exit the chart gives a fixed positive ambient separation.
+Apply inverse contraction to that arc and the Lipschitz weak label at the initial time.
+The same argument works for negative time.
+Choose the initial pieces and Bowen diameter small enough for this comparison.
+Thus a single string costs $O_c(h^{-\delta v'})$ final intervals.
+
+The negative logarithm of the string probability is at most $L(f(v')-f(u)+2\omega)+2T\|a\|_\infty$, and the string probabilities sum to one.
+For negative times start at $-uL$ and use the forward labels on each whole negative-time block.
+This proves \eqref{eq:7}.
+If a fixed phase chart is larger than these initial pieces, take a finite subdivision at the given stage.
+
+\subsection{Quantization at the midpoint}
+
+Choose $r=r_j\uparrow1$ with $(1+3\delta)r<1$.
+Fix
+\[
+             (1+3\delta)r/2<\sigma<1/2 . \tag{8}\label{eq:8}
+\]
+Use a real smooth cutoff $\chi(q)$ valued in $[0,1]$ in the band, equal to one near zero.
+Given a smooth test $P$ of finitely many forward evaluations through $r$, set $t_c=rL/2$ and
+\[
+ A(P)=U(-t_c)\operatorname{Op}_h\big(\chi(q)P(F_{\Psi_{-t_c}z})\big)U(t_c). \tag{9}\label{eq:9}
+\]
+For a backward test $B(P)$ use $-t_c$ in place of $t_c$ and $G$ in place of $F$.
+Shorter windows may use their own midpoints.
+Use symmetric quantization in local half-density coordinates with a fixed smooth square partition of unity and symmetric kernel cutoffs.
+In these formulas the centered symbol belongs to $S_\sigma$, meaning that every derivative of order $k$ costs $O_k(h^{-k\sigma})$.
+This follows from \eqref{eq:5} since the observation times from the center have modulus at most $rL/2+T$ and each integral has bounded total coefficient.
+The derivative along $H_q$ belongs to the same class because it replaces a block function by $H_q a$ inside the derivative of the fixed test.
+Ordinary semiclassical calculus for $\sigma<1/2$ therefore gives
+\[
+ \|A(P)\|\le\|P\|_\infty+o(1),\qquad \|[Q,A(P)]\|=O(h), \tag{10}\label{eq:10}
+\]
+and the same for $B$.
+For the commutator, after the principal $h H_q$ term the bound is $O(h^{2-2\sigma})$ since $Q$ is ordinary.
+These calculus statements use the usual symbolic composition and rescaled sharp G\aa{}rding.
+See also \cite[Appendix~A]{DJN} and \cite{Z}.
+Smooth tests are only needed on the compact evaluation ranges.
+
+\paragraph{Products of observations.} Let $I_m=[mT/L,(m+1)T/L)$ and set
+\[
+   A_m=U(-mT)\operatorname{Op}_h(a)U(mT),\qquad
+   \widehat F(t)=\sum_m |I_m\cap[0,t]| A_m .
+\]
+For $\widehat G(t)$ use $[-t,0]$.
+For a fixed polynomial test \eqref{eq:9} agrees up to operator norm $o(1)$ with $\chi(Q)P(\widehat F)$ in any fixed ordering.
+The backward assertion has $\widehat G$ instead.
+Each test carries one cutoff, so a product of $k$ tests carries $\chi(Q)^k$.
+Use a slightly wider band cutoff for $a$, equal to one on the working support.
+Indeed, after conjugating to the center, Egorov for each ordinary block has error $O((1+L)h^{1-2\sigma})$ by the commutator expansion integrated along the flow.
+Use \eqref{eq:5} on the slightly wider support as well, choosing both cutoffs inside its band.
+All intermediate symbols then obey \eqref{eq:8}.
+Composition costs $O(h^{1-2\sigma})$ per fixed product, with absolutely bounded sums of coefficients.
+This also proves that a product whose constituting block times have total span at most $rL+O(T)$ may be evaluated at a common midpoint in any fixed order, modulo $o(1)$.
+
+Use uniform polynomial approximation on compact boxes and the norm estimate for general fixed smooth tests.
+For expectations on $v$ one may translate all block times together by any common block multiple of size at most $L+O(T)$.
+This uses $\|U(t)v-v\|=o(1)$ and bounded operator norms.
+Rounding endpoints of integrals by a block costs $O(T/L)$.
+No composition across a span of two logarithms is used.
+
+\section{From overlapping states to an oscillatory integral}
+
+\begin{reduction}
+Fix a stage.
+Suppose $w_+,w_-$ have bounded norms, $\|Qw_\pm\|=O(h)$, and a nonvanishing limiting inner product.
+Suppose $w_+=A(P)^*d_+$ and $w_-=B(R)^*d_-$ with $\|d_\pm\|=O(1)$.
+Their respective lengths may be different, each at most $rL$.
+An $o(1)$ change in the representations is allowed.
+Then in some fixed small chart, along a subsequence, we have
+\[
+ \left\|1_{X_h}(2\pi h)^{-1/2} e^{i\Phi(x,y)/h}b_h(x,y)1_{Y_h}
+           \right\|_{L^2(dy)\to L^2(dx)}\ge c_*>0 . \tag{11}\label{eq:11}
+\]
+Here $1_E$ denotes the indicator of $E$, and the expression inside the norm specifies a kernel.
+The label sets are projections of shell points satisfying the respective support tests, with any fixed positive enlargement in evaluation space.
+The constants can depend on the tests.
+The real phase has continuous mixed derivative of constant sign,
+\[
+          |\Phi_{xy}|=J(x,y)>0, \tag{12}\label{eq:12}
+\]
+where $J\,dx\,dy$ is the area on local oriented geodesics induced by the absolute contact differential.
+The amplitudes have bounded $C^\alpha$ norms for each $\alpha<1$ at this stage.
+The phase and $J$ can be chosen from a fixed finite family independent of $c,j,h$. \end{reduction}
+We give details since a smooth quantization of the weak foliations would require extra regularity.
+
+\subsection{Leaf phases and a local inverse}
+
+In a small coordinate ball of the base with coordinates $b$, the forward weak stable leaves in the unit shell are graphs $(b,d_b S_+(b,y))$ and the backward weak unstable leaves are $(b,d_b S_-(b,x))$.
+Indeed their tangent planes project isomorphically to the base by the Jacobi description, and are Lagrangian since the Hamiltonian direction annihilates the tangent to the energy level under the symplectic form.
+The parameters label plaques on a transverse curve.
+Integrate the closed forms from a fixed origin.
+Choose the sign of each phase by requiring the graph to consist of the actual unit covectors, with the same direction of travel in the two charts.
+
+Each phase is uniformly smooth in $b$ with $C^{1,\alpha}$ dependence in its parameter, for every $\alpha<1$, in every fixed $C^m_b$ norm on smaller balls.
+To justify the last assertion, the graph has this parameter regularity into $C^0$ by the foliation charts, and all its $b$ derivatives are uniformly bounded by smooth plaque regularity.
+Interpolate second parameter differences, of size $O(|s|^{1+\alpha'})$ in $C^0$ for $\alpha<\alpha'<1$, with a bounded $C^N_b$ norm for $N$ arbitrarily large.
+This gives $O(|s|^{1+\alpha''})$ in $C^m_b$ with $\alpha''>\alpha$.
+Telescoping dyadic first differences gives the asserted derivative and its H\"older estimate.
+The same argument applies after integration.
+In particular
+\[
+ S(b,\theta)=E S_+(b,y),\quad\theta=(E,y)
+\]
+has invertible $\partial_b\partial_\theta S$ near the patch with $E$ near one, since varying the label changes direction transversely on the unit circle.
+Use the analogous phase with $x$ for the other sign.
+
+\paragraph{Local inversion.}
+Extend each such phase, on shrinking its patch, to $\mathbb R^2\times\mathbb R^2$ so that it coincides with a nondegenerate bilinear form plus affine terms outside a compact set and has mixed matrix uniformly close to the constant bilinear matrix.
+More precisely, subtract the pure $b$ and pure $\theta$ parts at the center, keeping them as separate unitary multipliers (extend them with cutoffs).
+The remaining error from the bilinear form is a double integral of the mixed matrix difference.
+Multiplying this error by product cutoffs on small balls therefore keeps its mixed matrix uniformly small, also when the cutoffs are differentiated.
+We use this extension up to the two pure factors.
+Define
+\[
+ T f(b)=(2\pi h)^{-1}\int e^{iS(b,\theta)/h}
+           |\det S_{b\theta}(b,\theta)|^{1/2} f(\theta)\,d\theta .
+\]
+Then $\|T^*T-1\|+\|TT^*-1\|=o(1)$.
+
+In fact, in $T^*T$ subtract the integral obtained by replacing the difference $S(b,\theta')-S(b,\theta)$ by $S_\theta(b,\theta)(\theta'-\theta)$ and the amplitude by $|\det S_{b\theta}(b,\theta)|$.
+After removing pure factors the latter integral gives the identity by the global change of variables $b\mapsto S_\theta(b,\theta)$, a proper small derivative perturbation of a linear isomorphism.
+The difference is supported in a fixed compact $b$ region in the integrand.
+At $d=|\theta'-\theta|\le Ch$ it is bounded after integration by $O_C(h^{-2+\alpha})$ by Taylor's formula.
+For $d>Ch$, insert a common compact cutoff in $b$ equal to one on that region.
+Each integral is $O_N(h^{-2}(h/d)^N)$ by integration by parts, since each phase gradient has norm $\gtrsim d$ and all positive-order $b$ derivatives are $O_k(d)$.
+Schur's test, first $h\to0$ then $C\to\infty$, gives the first assertion.
+Indeed the near-diagonal Schur integral is $O_C(h^\alpha)$ and the far part is $O_N(C^{2-N})$ for $N>2$.
+The integrals may be interpreted distributionally by subtracting the free Fourier kernel.
+
+The same estimates without the subtraction give boundedness for any compact amplitude with uniformly bounded $b$ derivatives.
+
+For the second assertion, at each $h$ the extended operator, after removing the pure factors, differs from a unitary scaled Fourier transform by a Hilbert--Schmidt operator.
+Its Fredholm index is zero.
+The first assertion gives injectivity for small $h$, hence surjectivity and the second assertion by polar decomposition.
+
+\subsection{Only bounded longitudinal frequencies are needed}
+
+Insert a finite square partition by ordinary compactly microlocalized operators $P_0$ near $Y$ in the inner product.
+The part off $Y$ is $o(1)$ by ellipticity of $Q$.
+One patch retains an overlap bounded below.
+Take $P_0$ supported well inside the common phase chart and with output supported in a smaller base ball, using local half-densities.
+Let $z_\pm=P_0 w_\pm$.
+Then $\|(-h^2\Delta_g-1)z_\pm\|=O(h)$ since the principal symbol of $(-h^2\Delta_g-1)P_0$ is a smooth multiple of $q$ there, with ordinary bounded order-zero remainder after division and error $O(h)$.
+
+In $T_\pm^*z_\pm$ restrict to a compact label and energy patch slightly containing the microlocal image.
+The error is $O(h^\infty)$ by nonstationary phase in the base variables in $T_\pm^*P_0$.
+For large parameters the gradient separation grows linearly by the extension.
+A smooth cutoff equal to one on the image may be used.
+
+Writing $F_\pm=T_\pm^*z_\pm$ with this cutoff, we have
+\[
+             \|(E^2-1)F_\pm\|_2=O(h).
+\]
+Indeed apply $-h^2\Delta_g-1$ to the test waves and use $|d_b S_\pm|_g=1$.
+All remaining terms have a factor $h$ times compact amplitudes with bounded base derivatives, to which Section~2.1 applies.
+Insert a fixed spatial cutoff equal to one on the output support.
+Thus restricting to $E=1+hk$, $|k|\le K_0$, costs $O(1/K_0)$ in norm.
+Fix $K_0$ large at this stage.
+In particular the extra factor $e^{ik S_\pm}$ can be included in a smooth-in-base amplitude.
+
+\subsection{Testing a centered observation on a contracting plaque}
+
+For the plus sign take an input test wave $e^{iS_+(b,y)/h}d(b,y,k)$ with compact support and uniformly bounded base derivatives, $|k|\le K_0$.
+We claim that after application of $P_0^*$ and then $A(P)$ its norm is $O(h^\infty)$ if the label $y$ has no shell point in the enlarged support test on a slightly larger initial patch.
+The bounds are uniform in these parameters.
+The minus sign uses negative time.
+The prefactor of the transform is irrelevant to a rapid estimate.
+
+The ordinary action of $P_0^*$ gives such a wave with an amplitude expansion to any order, supported on the original graph in the patch, modulo an arbitrarily small power of $h$.
+
+It suffices to propagate each term by $U(t_c)$ in \eqref{eq:9}.
+The graph is part of a weak stable plaque.
+Its forward image remains a graph on a moving small ball up to $t_c$, after a fixed finite subdivision of the initial amplitude if necessary.
+Indeed \eqref{eq:4} bounds intrinsic lengths of images of all initial plaque arcs.
+Take initial subpatches small enough to stay within uniformly graphical plaque neighborhoods around the moving centers.
+The Hamilton--Jacobi phase has uniformly bounded positive-order spatial derivatives there, since the graphs remain in the original weak foliation.
+Its time-dependent additive constant is given by the action, with $\partial_t S_t+q(b,dS_t)=0$.
+Shrinking the initial patch costs no exponent.
+Equivalently one can use moving base charts of uniform radius at the centers with intrinsic half-densities.
+
+\paragraph{Transport estimates.}
+Denote by $F_{t,s}$ transport of base points on this moving graph from time $s$ to $t$.
+Inverse maps have derivatives of order $m\ge1$ bounded by $C_m e^{m\lambda(t-s)}$, $\lambda=1+3\delta$, by \eqref{eq:5} and uniform graph bounds.
+The leading amplitude transport $L_{t,s}$ is pullback by $F_{s,t}$ times its absolute half-Jacobian and a unit-modulus subprincipal factor.
+In particular it preserves $L^2$ on transported supports.
+For every $m\ge0$,
+\[
+ \|\nabla^m L_{t,s}d\|_2
+    \le C_m(1+t-s)^{C_m}e^{m\lambda(t-s)}
+                 \sum_{i\le m}\|\nabla^i d\|_2 . \tag{13}\label{eq:13}
+\]
+To see this, the logarithm of the positive transport weight and the subprincipal phase are integrals of smooth uniformly bounded functions with bounded spatial derivatives along the inverse trajectories.
+These functions are the half-divergence of the graph velocity with the transport sign, and the real subprincipal term with its sign.
+Differentiate the integrals, leaving the original half-Jacobian outside.
+Each derivative of order $k\ge1$ costs at most $C_k(1+t-s)e^{k\lambda(t-s)}$.
+The undifferentiated half-Jacobian cancels on changing variables in the squared norm.
+One can use the Riemannian density in this calculation to avoid chart-transition factors.
+
+Conjugate $ih\partial_t-Q$ by the moving phase and divide by $h$. The leading equation is transport. The coefficient at $h^l$, $l\ge1$, is a spatial differential operator of order at most $l+1$.
+To see the order bound, expand the symbol in momentum about $dS_t(b)$ in the left quantization.
+Each power of the spatial increment is paired with one momentum derivative and one $h$.
+Each use of the nonlinear phase remainder costs $h^{-1}$ but requires at least two spatial increments.
+Thus at order $h^k$ before division, at most $k$ derivatives hit the amplitude.
+This gives the $l+1$ bound, in particular at most $2l$.
+All coefficients have bounded spatial derivatives on the moving balls.
+Write the equation as leading transport equal to $\sum_{l\ge1} h^l P_l(t)$ applied to the amplitude, absorbing the scalar factors into $P_l$.
+With higher initial coefficients zero the recurrence is
+\[
+   d_j(t)=\sum_{l=1}^j\int_0^t L_{t,s}P_l(s)d_{j-l}(s)\,ds ,
+   \qquad d_0(t)=L_{t,0}d.
+\]
+Solving successively by \eqref{eq:13} gives for the coefficient $d_j$ at $h^j$
+\[
+          \|\nabla^m d_j(t)\|_2
+          \le C_{m,j}(1+t)^{C_{m,j}}e^{(m+2j)\lambda t}. \tag{14}\label{eq:14}
+\]
+Indeed the source uses at most $m+2l$ derivatives of $d_{j-l}(s)$.
+The two exponential costs multiply to at most $e^{m\lambda(t-s)}e^{(m+2l+2(j-l))\lambda s}\le e^{(m+2j)\lambda t}$.
+All amplitudes are supported on the transported initial supports.
+
+These estimates give arbitrary accuracy for $0\le t\le t_c$.
+More explicitly, each omitted source of total order $j$ including its $h^j$ costs at most $h^{j(1-2\sigma)}$ times a fixed polynomial in $1+L$ in $L^2$.
+
+\paragraph{The remainder.} We give the derivative count for the stationary phase remainders.
+It is important that the order needed is $2N+O(1)$ \emph{in total} at expansion order $N$.
+We may choose $C-I$ compactly microlocalized.
+Then $Q$ is a constant times the identity plus a compactly microlocalized operator modulo negligible terms, by functional calculus and elliptic inversion.
+The constant term acts exactly.
+In each local kernel for the rest, with output $b$ and input $b+z$, make the translation
+\[
+ \eta=\xi-\int_0^1 dS_t(b+uz)\,du.
+\]
+Use a slightly larger convex ball for the phase.
+The conjugated phase is exactly $-z\cdot\eta$.
+Write $A(z,\eta)$ for the full compactly supported amplitude with $b,t$ fixed.
+Its ordinary Fourier transform, with negative sign in the exponent, gives
+\[
+ (2\pi h)^{-2}\int e^{-iz\cdot\eta/h}A(z,\eta)\,dz\,d\eta
+   =(2\pi)^{-4}\int e^{ih\zeta\cdot\theta}\widehat A(\zeta,\theta)\,d\zeta\,d\theta .
+\]
+Taylor expansion on the right uses $k$ derivatives in each variable for the term of degree $k$.
+In particular at most $k$ derivatives fall on the wave amplitude, which is independent of $\eta$.
+The remainder is bounded by $C_Nh^N\|A\|_{H^{2N+3}(\mathbb R^4)}$ by Cauchy--Schwarz, since $\langle(\zeta,\theta)\rangle^{-3}$ is square integrable.
+The change of variables has uniformly bounded derivatives, so this costs at most $2N+3$ derivatives on all amplitude factors together.
+Cutoffs away from the coordinate patch give an arbitrary power by pseudolocality.
+Ordinary symbol remainders may first be taken to arbitrarily high order in operator norm.
+
+For $h^j d_j$ every derivative of order $m$ costs at most a polynomial in $1+L$ times $h^{j(1-2\sigma)-m\sigma}$ in $L^2$ by \eqref{eq:8}, \eqref{eq:14}.
+Two additional derivatives suffice to use supremum norms in the base.
+The preceding remainder after division by $h$ is therefore bounded in $L^2$ by
+\[
+         C_{N,j}(1+L)^{C_{N,j}} h^{(N+j)(1-2\sigma)-1-5\sigma} .
+\]
+All constants here are for the fixed stage.
+This exponent goes to infinity with $N$.
+
+One may cover the trajectory by $O(1+L)$ overlapping time intervals of fixed small length for these calculations.
+On overlaps use the same potential up to its action constant and the same transported half-density.
+Indeed the local sheet swept out for times near a given time lies in one weak plaque, with $q=0$ on it.
+In fixed base coordinates the potential is stationary there, and the transport equations are obtained by conjugating the same operator by that potential.
+The initial subpatch has a fixed margin from the edge of the moving balls by \eqref{eq:4}.
+Spatial cutoffs equal to one near the transported support do not change transport coefficients.
+Off those balls ordinary pseudolocality gives any power of $h$.
+In particular the estimates for a full transport use \eqref{eq:13} from the original starting time.
+No estimate with a fixed loss at each change of chart is iterated.
+
+Truncating the transport series sufficiently far and then taking $N$ sufficiently large gives any prescribed residual power.
+Unitarity and Duhamel give the corresponding approximation of the wave.
+The inverse transport in \eqref{eq:13} thus enters only for times up to the midpoint.
+
+\paragraph{Localization at the midpoint.} At $t_c$ lift every point of the amplitude supports to the transported graph.
+The symbol in \eqref{eq:9} vanishes in a neighborhood of each such graph point when the enlarged test fails.
+Its derivatives cost $h^{-\sigma}$ per derivative.
+The stationary phase expansion for its action on the propagated wave therefore has all coefficients zero.
+The same $2N+3$ remainder estimate, counting derivatives of symbol and amplitude together, gains $h^{N(1-2\sigma)-O(1)}$.
+This proves the claim.
+All these estimates use only finite choices of truncation order for any prescribed power.
+
+Pairing with $d_+$ in the representation of $w_+$ proves that $F_+$ off $Y_h$ is negligible in the retained band.
+Indeed the overall transform prefactor is $O(h^{-1})$ in two dimensions and the parameter domain is bounded.
+If the representation had an $o(1)$ error, boundedness of $T^*P_0$ treats this error separately.
+The same proof gives localization on $X_h$ for $F_-$.
+Taking adjoints of operators in \eqref{eq:9} merely conjugates their centered symbols in a symmetric quantization.
+
+\subsection{The transition kernel}
+
+Reconstruct both $z_\pm$ by Section~2.1 and insert a fixed spatial cutoff inside the common base chart equal to one on their supports.
+The resulting pairing still has size bounded below, taking $K_0$ large and then $h$ small.
+In the isometric coordinates $h^{1/2}F_\pm(1+hk,\cdot)$ the kernel has prefactor $(2\pi)^{-2}h^{-1}$ before base integration.
+Its phase with denominator $h$ is
+\[
+                    S_+(b,y)-S_-(b,x).
+\]
+The stationary locus is the common geodesic of the two plaques.
+The Hessian in a unit perpendicular direction there has absolute value $r_+-r_-$ by the Jacobi graph formula.
+The longitudinal direction is its kernel.
+On a small chart choose a common longitudinal coordinate, solve the transverse critical equation and integrate by one-dimensional stationary phase.
+For labels in a sufficiently small product neighborhood the geodesic crosses the enlarged chart for the entire working longitudinal interval by the local product theorem and transversality.
+Outside the amplitude support the integral is zero.
+
+The critical value $\Phi$ is constant along the geodesic.
+The resulting kernel has the form in \eqref{eq:11} with bounded $C^\alpha$ leading amplitude depending also on the bounded $k,k'$ and a uniform $O(h^{1/2})$ kernel remainder.
+This uses smoothness in the base and $C^{1,\alpha}$ dependence of the phases, with only one parameter derivative used in the Jacobian weights.
+The operator norm on the bounded frequency square is bounded by $2K_0$ times the supremum of the fiber norms, by Cauchy--Schwarz.
+Select a fiber to obtain \eqref{eq:11}.
+
+For \eqref{eq:12}, take a transverse section of the common orbits and write $b=b(x,y)$ on it.
+The contact form there is
+\[
+         \xi\,db=d[S_+(b(x,y),y)]-\Phi_y\,dy,
+ \qquad \Phi_y=\partial_y S_+(b(x,y),y).
+\]
+The $x$ derivative of $\Phi_y$ exists and is $C^\alpha$.
+Taking the exterior derivative gives the area assertion, equivalently by Stokes on rectangles or weak differentiation of $C^1$ coordinate changes.
+Endpoint labels in a different product chart differ by separate one-variable diffeomorphisms.
+The density transforms by the two ordinary absolute Jacobians.
+This completes \eqref{eq:11}--\eqref{eq:12}.
+
+\section{Path laws and equality}
+
+\subsection{Two couplings}
+
+At a fixed stage take a subsequence on which expectations on $v$ of a countable dense algebra of forward evaluation tests through $r$ converge.
+Positivity and normalization follow from the centered calculus and $\chi(Q)v=v+o(1)$.
+The evaluations are on nondecreasing functions starting at zero with a common Lipschitz bound.
+This is a compact space in the uniform topology.
+Polynomial approximation and the Riesz representation theorem give a law on that space, also giving squared norms by testing squares.
+
+Time translation as in Section~1.4 gives stationarity of the increments on $[0,r]$, and mean $t\nu(a)$ since each block has this limiting expectation per unit length.
+The backward law is reversal, $H(r)-H(r-\cdot)$ for the forward path $H$.
+For $0<2t<r$ the forward and backward short values jointly, in that order, have law
+\[
+                         (H(2t)-H(t), H(t)). \tag{15}\label{eq:15}
+\]
+This holds for expectations of products in any fixed order, by shifting the earliest block to zero.
+At exact endpoints the possible partial block has vanishing normalized length.
+
+Choose finite smooth square partitions of unity in the evaluation vectors on a mesh through $r$.
+The mesh gaps, partition support diameters and support enlargements in Section~2 tend to zero as $j\to\infty$.
+Write $A_i,B_k$ for their quantizations.
+Both column norms are $\le1+o(1)$, with column squares equal to $\chi(Q)^2+o(1)$ by the centered calculus.
+Form
+\[
+                 v_i=A_i^*A_i v,\qquad w_k=B_k^*B_k v .
+\]
+They satisfy the energy bound of Section~2 by \eqref{eq:10}.
+Take limits of their mutual inner products and join indices where these limits are nonzero.
+There is a probability coupling of the limiting squared norms $\|A_i v\|^2,\|B_k v\|^2$ on these edges.
+Indeed, if $I$ is a row set of limiting mass $m_I$ with neighbor set $J$ of mass $m'_J$, then
+\[
+ m_I=\lim\left\langle\sum_{i\in I}v_i,\sum_{k\in J}w_k\right\rangle
+                 \le\sqrt{m_I m'_J}.
+\]
+The equality uses $\sum_k w_k=v+o(1)$, and the vanishing of all pairings with non-neighbors in the limit.
+For the partial sum the column estimate gives $\|\sum_{i\in I}v_i\|\le(1+o(1))(\sum_{i\in I}\|A_i v\|^2)^{1/2}$, and likewise on the other side.
+This proves $m_I\le m'_J$.
+The finite max-flow min-cut theorem now gives the coupling.
+In particular, every edge of the coupling gives a pair of vectors to which the local reduction of Section~2 applies.
+
+Inside each matched pair sample paths with their marginal laws weighted by the squared partition functions and normalized.
+This preserves both marginals.
+Extend paths constantly from $r_j$ to $1$ and take a weak limit of these long couplings.
+Denote the limiting forward marginal by $\mathcal P$.
+Its paths start at zero, are nondecreasing and 1-Lipschitz.
+They have stationary increments on $[0,1]$, with mean $mt$, $m\le1/2$ by \eqref{eq:3}, \eqref{eq:6} and the failure assumption.
+More explicitly, $(1-\delta)\mu_j(c_j)\le D_{\mu_j}\le(1+\delta)\mu_j(c_j)$, so $\nu_j(a)\le(1/2+1/j)(1+\delta)+1/j$.
+The backward marginal is the reversal at one.
+
+For each member $t$ of a fixed countable sequence decreasing to zero with $t<1/2$, also take a short coupling once $2t<r$.
+Include $t$ in the forward mesh, increasing the finite list at each stage.
+Match the long forward column to $D_{kl}=S_k R_l$ where $S_k$ tests the short backward value and $R_l$ the short forward value.
+Its column square is $\chi(Q)^4+o(1)$ and its squared norms give the partition law from \eqref{eq:15}.
+For an edge the two forward supports at $t$ must meet, since $A_iR_l^*$ is negligible otherwise by Section~1.4.
+Moreover
+\[
+ D_{kl}^*D_{kl}v=S_k^* R_l^* R_l S_k v+o(1)
+\]
+by common centering of the short factors.
+Thus Section~2 applies with a short backward output and the original long forward input.
+Sample the short pair jointly with its partition weights.
+Its forward coordinate agrees with that of the long path at $t$ up to the sum of their test diameters, since the supports meet.
+Hence in the limit we have a long path $f$ and a scalar $V$ whose joint evaluation $(f(t),V)$ has law \eqref{eq:15}.
+Take weak limits on the same stage subsequence by diagonalization.
+Different $t$'s need no common coupling.
+
+\subsection{Covering and a rough phase estimate}
+
+Use $A\preceq B$ to mean $A\le h^{-o(1)}B$, write $\succeq$ for the reverse bound and $\asymp_{\!*}$ for both.
+The constants in $\lesssim$ are fixed.
+In a finite argument subpower losses may be dominated by one $D=h^{-o(1)}\to\infty$ and fixed powers of it.
+All statements about uniform losses can be tested by passing to a subsequence with a fixed power violation.
+
+For every pair $(f,g)$ in the long limiting support, \eqref{eq:11} holds along a diagonal sequence with lower bound $\succeq 1$, and
+\[
+ \begin{aligned}
+ N_{h^v}(Y_h\cap B(z,h^u))&\preceq h^{-[f(v)-f(u)]},\\
+ N_{h^v}(X_h\cap B(z,h^u))&\preceq h^{-[g(v)-g(u)]},
+                       \qquad 0\le u\le v\le1.
+ \end{aligned} \tag{16}\label{eq:16}
+\]
+Indeed take shrinking open neighborhoods of positive limiting mass.
+Approximating edges have supports converging to the paths on $[0,r_j]$ by the mesh and Lipschitz bound.
+Choose $h$ arbitrarily small after each such stage, absorbing its inverse overlap, covering constants and the first $j$ H\"older norms for a sequence of exponents increasing to one into $h^{-1/j}$.
+Pass to a single phase chart.
+Equation \eqref{eq:7} proves \eqref{eq:16}, since subdividing intervals beyond $r_j$ adds at most $1-r_j$ to the exponent.
+If necessary replace projections by their closures or by open $h$-neighborhoods, which preserve these bounds.
+All endpoints lie inside slightly larger fixed product intervals.
+
+For a short support pair $(f,V)$ the forward bound is unchanged and $N_{h^t}(X_h)\preceq h^{-V}$.
+Indeed, for the latter estimate only the total cost on $[-tL,0]$ enters the string count in \eqref{eq:7}, so a test of the single value $G_z(t)$ suffices.
+The joint law of $(f(t),V)$ is \eqref{eq:15} with $H\sim\mathcal P$.
+
+For each fixed $0<t<1$, set $r_0=h^{1-t}$, $d=h^t$.
+Denote the operator in \eqref{eq:11} by $K_h$.
+We claim
+\[
+       \|K_h\|^2\preceq h^{-1}|X_h(O(d))|
+                     \sup_z |Y_h\cap B(z,r_0)|. \tag{17}\label{eq:17}
+\]
+Here $X_h(O(d))$ means a fixed multiple of the $d$-neighborhood.
+Majorize the output indicator by a sum of smooth bumps of scale $d$ on occupied grid intervals.
+In each term of the adjoint product make the change
+\[
+ x=x_0+d u,\qquad
+ w=\frac{\Phi(x,y)-\Phi(x,y')-\Phi(x_0,y)+\Phi(x_0,y')}
+          {d(y-y')}.
+\]
+Its derivative in $u$ is a signed average of $J$, bounded away from zero and uniformly $C^\alpha$.
+Thus the bump integral without the kernel prefactor is bounded by
+$C_{\alpha,j}d(1+|y-y'|/r_0)^{-\alpha}$ for any fixed $\alpha<1$.
+This is the Fourier bound by taking a half-period difference of a compact H\"older amplitude.
+At equality of the inputs use the trivial estimate.
+The sum of bump lengths is $O(|X_h(O(d))|)$.
+In Schur's test summing across $O(1/r_0)$ intervals costs at most $C_\alpha r_0^{-(1-\alpha)}$ in addition to the maximal local volume.
+Letting fixed $\alpha$ increase to one proves \eqref{eq:17} with subpower loss.
+The adjoint gives the swapped estimate.
+
+In \eqref{eq:17} the two volume bounds from \eqref{eq:16} are $h^{t-g(t)}$ and $h^{1-f(1)+f(1-t)}$, up to subpower factors.
+Hence
+\[
+ g(t)+f(1)-f(1-t)\ge t,\qquad f(t)+g(1)-g(1-t)\ge t . \tag{18}\label{eq:18}
+\]
+For the short coupling the first inequality becomes
+\[
+                  V+f(1)-f(1-t)\ge t. \tag{19}\label{eq:19}
+\]
+At $t=1$ use continuity in \eqref{eq:18}, or Hilbert--Schmidt.
+It follows $2m\ge1$, hence $m=1/2$.
+
+This step alone proves the weak bound $h_\mu(G^1)\ge D_\mu/2$ for the stated quasimodes.
+Indeed a violating limit could be used at every stage, giving $m<1/2$ as $\mu(c_j)\to D_\mu$.
+To go further, we analyze the case of equality in the limiting path laws.
+Both nonnegative excesses in \eqref{eq:18}, taken at $t$ and $1-t$ respectively, sum to $f(1)+g(1)-1$, whose expectation vanishes.
+On the entire support,
+\[
+                f(1)+g(1)=1,\qquad g(t)=t-f(1)+f(1-t). \tag{20}\label{eq:20}
+\]
+
+\subsection{A pair with positive initial growth on both sides}
+
+Almost surely the one-sided derivatives $p_0=f'_+(0)$ and $p_1=f'_-(1)$ exist.
+Choose an interior time of almost sure differentiability by Fubini, and transfer the laws of the right and left increment processes separately by stationarity.
+Existence can be tested on rational difference quotients by the Lipschitz bound.
+Each derivative has mean $1/2$ by bounded convergence of difference quotients.
+By \eqref{eq:19} the positive part of $t-f(t)-f(1)+f(1-t)$ is bounded by $|V-f(t)|$ in the short coupling.
+Its expectation on the left uses just the long marginal.
+On the right use \eqref{eq:15} to get
+\[
+ \mathbb E\left(1-\frac{f(t)+f(1)-f(1-t)}t\right)_+
+      \le \mathbb E\, |2H(t)-H(2t)|/t\longrightarrow0.
+\]
+Bounded convergence along the chosen short times gives $p_0+p_1\ge1$ almost surely, and equality follows by the means.
+By \eqref{eq:20}, $g'_+(0)=p_0$.
+Fix a support pair on this full-measure event with
+\[
+               f'_+(0)=g'_+(0)=p>0,\qquad f'_-(1)=1-p. \tag{21}\label{eq:21}
+\]
+We keep its diagonal sequence.
+Even when $p=1$ we must rule out a switch to zero growth before the end.
+
+\section{A finite oscillatory sum at equality}
+
+The upper bounds in \eqref{eq:16}, the kernel supremum and \eqref{eq:20} force $|X_h||Y_h|\asymp_{\!*} h$ by the Hilbert--Schmidt bound.
+Put
+\[
+                       N_X=h^{-g(1)},\quad N_Y=h^{-f(1)}.
+\]
+There are finite $X,Y'$ in the two projection sets with bounded multiplicity in $h$-intervals and coefficients of modulus at most one such that
+\[
+        \left|\sum_{x\in X,y\in Y'}a_x b_y e^{i\Phi(x,y)/h}\right|
+                       \succeq N_XN_Y=h^{-1}. \tag{22}\label{eq:22}
+\]
+We use $Y'$ to distinguish this finite set from the cosphere.
+The bounds \eqref{eq:16} hold, with point counts allowed at $v=1$.
+
+To see this, take normalized $L^2$ tests giving half the norm in \eqref{eq:11}.
+Truncate them at $D|X_h|^{-1/2}$ and $D|Y_h|^{-1/2}$ respectively, setting the larger values to zero.
+The discarded $L^1$ norms are at most the square roots of the volumes divided by $D$.
+The kernel supremum bound therefore allows a choice of $D=h^{-o(1)}$ large enough to retain half the pairing.
+Rescale to bounded weights and remove the kernel prefactor.
+The integral has modulus $\succeq h$.
+Approximate the amplitude by a step function on a rectangular grid of subpower size using, for example, its $C^{1/2}$ bound.
+The error in supremum norm can be made smaller than half the integral lower bound divided by the volume product.
+Some rectangle then gives the same subpower lower estimate with no amplitude and with the weights cut down.
+
+Sample one independent uniform point in each positive-volume intersection with a half-open $h$-cell on each side.
+Multiply the sampled weight by that intersection's length divided by $h$.
+The expectation of the sum is the integral divided by $h^2$, proving \eqref{eq:22}.
+
+\paragraph{Aligning the rows.} A restriction retaining \eqref{eq:22} will be called large.
+The reference sizes stay fixed and on any large restriction both actual sizes are comparable to their references up to subpower loss.
+Before a selection of rows, rotate the sum to positive real part and retain rows with real contribution at least half the total divided by their number.
+At least half the real sum remains.
+Any further subset of these rows of size $\succeq N_X$ retains \eqref{eq:22} while the columns are fixed.
+The same applies to columns if performed anew.
+This precaution will let us repeat the moment on the opposite side.
+
+\section{Level sets of the reduced area}
+
+\begin{geometric} Shrink the fixed product rectangles in \eqref{eq:12} if needed.
+There are $\eta>0$, $r_*>0$ with the following property.
+For distinct $y_1,y_2$ in the label interval let
+\[
+              D(x)=\log J(x,y_2)-\log J(x,y_1).
+\]
+For each interval $I$ of length $r\le r_*$ in the output chart and each $d\in\mathbb R$, there is a subinterval of length at least $\eta r$ throughout which
+\[
+                        |D(x)-d|\ge\eta r |y_2-y_1| . \tag{23}\label{eq:23}
+\]
+This also holds with the two directions exchanged.
+All constants refer to the original metric.\end{geometric}
+
+The dependence on both lengths matters.
+We need holes even when the two input labels approach each other.
+On overlapping flow boxes the change of product labels has the form $\widetilde x=P(x)$, $\widetilde y=Q(y)$.
+Its two Jacobians multiply the density in the change of variables.
+The horizontal one cancels in $D$, and the vertical ones only change the offset $d$.
+Thus \eqref{eq:23} transfers across such changes with bounded derivatives and bounded inverse derivatives.
+Work throughout on smaller rectangles with a margin in larger ones.
+
+\subsection{Smooth weak planes}
+
+Suppose both weak planes are smooth.
+Choose smooth local first integrals $x,y$ constant on weak unstable and weak stable plaques respectively, so that $x$ varies in the stable direction.
+In a flow box write
+\[
+ d\vartheta=\Omega(x,y)\,dx\wedge dy,\qquad J=|\Omega|,\qquad
+ A(z)=|dx(e_-(z))|^{-1}.
+\]
+The coefficient is independent of flow time by invariance.
+The lines are smooth by intersection with the contact plane, hence so is the frame in \eqref{eq:2}.
+Define in each box
+\[
+            \beta=d\log A-\partial_x\log J\,dx .
+\]
+These forms agree on overlaps.
+Indeed $\widetilde A=A/|P'|$ and $\widetilde J=J/|P'Q'|$, so both terms change by $-d\log |P'|$.
+Since $x$ is constant along orbits, \eqref{eq:2} gives $A(G^t z)=A(z)\exp(-\int_0^t\rho(G^s z)\,ds)$ within a box.
+It follows that
+\[
+ \beta(X)=-\rho,\qquad d\beta=(\partial_{xy}\log J)\,dx\wedge dy
+                  =\kappa\,d\vartheta .
+\]
+The scalar $\kappa$ is continuous, globally defined and constant along orbits, hence constant by transitivity.
+Formula \eqref{eq:2a} determines it exactly,
+\[
+                 \kappa=-\int_Y\rho\,dL_0<0. \tag{23a}\label{eq:23a}
+\]
+In particular $|\partial_{xy}\log J|=D_{L_0}J$ and the sign does not change in the rectangle.
+Integrating in $y$ gives $|D'(x)|\ge c|y_2-y_1|$ with fixed sign.
+The part of $I$ with $|D-d|<\eta r|y_2-y_1|$ is an interval of length at most $2\eta r/c$.
+Choosing $\eta$ small proves \eqref{eq:23}, also for the transposed ratio.
+As a sign check, $J=2/(k(y-x)^2)$ in the usual endpoint coordinates of curvature $-k^2$ gives $(\log J)_{xy}=-kJ$.
+This treatment does not require classifying the smooth case.
+
+\subsection{Normalizing the transverse maps in the nonsmooth case}
+
+Assume from now until the end of Section~5 that at least one weak plane fails to be smooth.
+The geodesic flip $(b,\xi)\mapsto(b,-\xi)$ interchanges the two, so neither is smooth.
+The regularity in Section~1.1 still holds on every transverse disk.
+For related transverse coordinates, see Leclerc's \href{https://arxiv.org/abs/2507.23731}{construction in Section~4 of \textup{arXiv:2507.23731}}.
+Our goal is to identify the part of $D$ that cannot be canceled by an affine function after a change of scale.
+
+Work first with the original flow, choosing the sign of time so the $x$ axis expands.
+In the forward-label convention of Section~2 this means running backwards along the original flow for \eqref{eq:23}.
+Write $F$ for one unit of the chosen flow, and $z'=Fz$.
+On small disks through $z$ transverse to the flow use the area given by the contact differential, choosing its sign consistently.
+The map from disk to disk obtained by flowing for one unit and then sliding locally along flow lines is area preserving.
+This follows by invariance of the form and annihilation of the flow direction.
+It also carries the two projected weak foliations to themselves in the next disk.
+
+We use smooth coordinates $(u,v)$ in each disk with the following properties.
+The expanding and contracting plaques through the origin are the two axes respectively.
+Area is $du\,dv$.
+For the induced map $F_z=(f_z,g_z)$ we have
+\[
+ F_z(u,0)=(\lambda_z u,0),\quad
+ dF_z(u,0)=
+   \begin{pmatrix}\lambda_z & b_z(u)\\0&\lambda_z^{-1}\end{pmatrix},
+ \quad 1<\lambda_{\min}\le\lambda_z\le\lambda_{\max}<\infty, \tag{24}\label{eq:24}
+\]
+where $b_z$ is a polynomial of degree at most two and $b_z(0)=0$.
+All smooth bounds on these disks are uniform on smaller fixed neighborhoods and the charts vary continuously in each spatial $C^k$ norm.
+Equations with expanding arguments hold where both sides are in the working charts.
+
+\paragraph{Construction of the coordinates.}
+Use expanding strong arcs with tangent scale at the center given by \eqref{eq:2}, and take the transverse disks to contain both strong arcs, for instance by adding their smooth parametrizations in exponential coordinates.
+The two arcs are uniformly smooth with continuous spatial jets by the stable manifold theorem.
+To linearize the coordinate on the expanding axis, start with a smooth coordinate scaled at the center as stated.
+In these coordinates the contracting inverse germs $p_z$ from $z$ to $F^{-1}z$ have $p_z(0)=0$, $p_z'(0)=1/\lambda_{F^{-1}z}$, with $\lambda$ from \eqref{eq:2}.
+With $u_0=u$ and $u_i=p_{F^{-i+1}z}(u_{i-1})$, the limit
+\[
+ \lim_{n\to\infty}\left(\prod_{i=1}^n\lambda_{F^{-i}z}\right)u_n
+ =u\prod_{i\ge1}\frac{p_{F^{-i+1}z}(u_{i-1})}
+                         {p_{F^{-i+1}z}'(0)u_{i-1}}
+\]
+defines the new coordinate.
+The quotients extend smoothly at zero.
+The $u_i$ decay exponentially in every fixed $C^k$ on a small interval.
+Indeed the maps contract uniformly in first derivative, and in the chain rule for higher derivatives the term containing the highest derivative is contracted, while each remaining product has at least two lower derivative factors.
+Induction and a geometric series give the bound.
+Thus the product converges smoothly and has derivative one at zero for the new coordinate.
+Its definition intertwines with the stated linear maps.
+Extend to disk coordinates straightening both axes and integrate the area density vertically from the horizontal axis to make area standard.
+This gives \eqref{eq:24} initially with smooth $b_z$.
+
+Let $\widehat b_z$ be the remainder after its degree-two Taylor polynomial.
+A coordinate change at $z$ fixing the horizontal axis with derivative there $\left(\begin{smallmatrix}1&s_z(u)\\0&1\end{smallmatrix}\right)$ replaces $b_z(u)$ by
+\[
+           b_z(u)-\lambda_z s_z(u)+\lambda_z^{-1}s_{z'}(\lambda_z u).
+\]
+Solve $s_{z'}(\lambda_z u)=\lambda_z^2s_z(u)-\lambda_z\widehat b_z(u)$ by summing from the past, setting the remote initial value to zero.
+In the variable $w$ at the current center the term from $i$ steps back is
+\[
+    -L_{i-1}^2\lambda_{F^{-i}z}\widehat b_{F^{-i}z}(w/L_i),
+      \qquad L_i=\prod_{k=1}^i\lambda_{F^{-k}z},\quad L_0=1 .
+\]
+It is $O_k(L_i^{-1})$ in every fixed $C^k$, using the cubic zero for the first two derivatives as well.
+The resulting shear vanishes through order two at zero.
+Realize it by the time-one Hamiltonian map of $s_z(u)v^2/2$ with $\dot u=\partial_v H$, using a cutoff outside the working region.
+It preserves the vertical axis too.
+This proves \eqref{eq:24} in the new coordinates.
+We use only discrete time for this normalization.
+
+\subsection{The contracting line cannot be quadratic on an expanding arc}
+
+Write the contracting and expanding line fields as $(a_z(u,v),1)$ and $(1,c_z(u,v))$, respectively.
+In this section $c_z$ denotes a slope, unrelated to the speed in Section~1.
+They are $C^{1,\alpha}$ for all $\alpha<1$.
+Put $A_z(u)=a_z(u,0)$.
+Invariance gives the exact identity
+\[
+          A_{z'}(\lambda_z u)=\lambda_z^2 A_z(u)+\lambda_z b_z(u). \tag{25}\label{eq:25}
+\]
+We claim that $A_z$ cannot agree with a polynomial of degree at most two on any open interval, for any $z$.
+
+If it did, the contracting line on that open expanding arc would be smooth in ordinary coordinates.
+Smoothness along such an arc is preserved under recentering, since changes between transverse disks are smooth flow holonomies.
+There exists a point of the arc with dense positive continuous orbit in the chosen direction.
+In fact a small flow thickening and local strong stable saturation of the open arc contains an open set.
+It contains a point visiting every open set at arbitrarily large positive times, by Liouville ergodicity and full support.
+
+The corresponding arc point has the same property by stable convergence and a time shift.
+Recenter there, say at $w$.
+Thus $A_w$ is smooth near zero.
+For all large $n$ and a fixed small interval about zero, iterate \eqref{eq:25} to write
+\[
+ A_{F^n w}(u)=L^2 A_w(u/L)+P_n(u),
+          \qquad L=\prod_{i=0}^{n-1}\lambda_{F^i w},
+                 \quad\deg P_n\le2 .
+\]
+After subtracting the Taylor polynomial of $A_w$ before dilation, the remainder is $O_k(L^{-1})$ in every $C^k$ there.
+The resulting quadratic parts have bounded coefficients by the uniform supremum bound on the lines and evaluation at three fixed points.
+Thus the contracting line is uniformly smooth on expanding arcs at all these centers.
+Transport through the remaining times in $[0,1]$ uses uniformly smooth flow holonomies on smaller disks with uniformly bounded inverse derivatives.
+This gives uniform smooth bounds at a dense family of centers.
+By compactness in each lower $C^k$ and continuity of the lines and charts, the same bounds hold on arcs about every center.
+
+On each transverse disk the contracting line is also uniformly smooth along its own plaques.
+Here is the local smoothness argument, as in \cite[Theorem~2.6]{HK}.
+Localize the slope by a smooth cutoff.
+In a small disk every unit frequency has component bounded away from zero along one of the two plaque families throughout that disk.
+Use a graph parametrization by that family in the Fourier integral.
+The absolute Jacobian of this change has uniformly bounded derivatives of every order in the plaque variable.
+Indeed the graph is $C^{1,\alpha}$ in the transverse parameter and uniformly smooth in the plaque variable, so the interpolation of second differences in Section~2.1 applies to the transverse derivative.
+
+The localized slope itself has uniform plaque derivatives of every order for both families, by the preceding paragraph for the other family.
+Repeated integration by parts along the chosen plaques therefore gives rapid Fourier decay in all directions.
+This proves smoothness on the disk.
+Lifting in flow coordinates and adding the flow line gives a smooth weak plane, contrary to the case assumption.
+
+In particular on every fixed small central interval, the functions $A_z'$ have distance from affine functions in supremum norm bounded below uniformly in $z$, by continuity and compactness.
+
+\subsection{The expanding line and the transverse Jacobian}
+
+We give the estimates in detail because formally differentiating the area density twice could impose false regularity.
+Drop the subscript $z$ for the current chart.
+Let $v=V(u,t)$ be the expanding plaque starting at $(0,t)$, so $V_u=c(u,V)$ and $V(0,t)=t$.
+We prove, uniformly on fixed smaller intervals as $t\to0$ through either sign,
+\[
+        \frac{c_v(u,V(u,t))}{V(u,t)}-\frac{c_v(0,t)}t=o(1). \tag{26}\label{eq:26}
+\]
+Here $(0,t)$ is on the contracting axis.
+First $c(u,0)=0$ and $c_v(u,0)=0$.
+For the second equality differentiate
+\[
+          c_{z'}(f,g)=\frac{g_u+g_v c_z}{f_u+f_v c_z}
+\]
+in $v$ at zero.
+Since $g_v(u,0)=1/\lambda_z$ is constant, $g_{uv}(u,0)=0$, and the derivative in $u$ of the new slope on the axis is zero.
+This gives $c_{z',v}(\lambda_z u,0)=\lambda_z^{-1}c_{z,v}(u,0)$.
+Iterate from the past.
+Hence for fixed $1/2<\alpha<1$,
+\[
+ |c|\lesssim |v|^{1+\alpha},\quad |c_v|\lesssim |v|^\alpha,\quad
+ V(u,t)=t+O(|t|^{1+\alpha}),\quad |c_u|\lesssim |v|^{1+\beta} \tag{27}\label{eq:27}
+\]
+for some $\beta>0$.
+For the last estimate $c(u,V(u,t))$ has uniformly bounded derivatives of all orders in $u$ by smooth plaque geometry.
+Interpolation with its $O(|t|^{1+\alpha})$ supremum bound gives first derivative $O(|t|^{(1+\alpha)(1-1/m)})$ on a smaller interval for any fixed large $m$.
+Subtract $c_v c$.
+Decrease $\beta$ if needed so $\beta\le\alpha$.
+
+Area preservation in \eqref{eq:24}, differentiated in $v$ on the axis, gives
+\[
+              g_{vv}(u,0)=-b_z'(u)/\lambda_z^2 .
+\]
+Indeed $f_{uv}=b_z'$, $g_u=g_{uv}=0$ there.
+Differentiate the slope identity above in $v$ at $(u,v)$.
+On the left the term $c_{z',u}(f,g) f_v$ is $O(|v|^{1+\beta})$ by \eqref{eq:27}.
+On the right the derivative of the denominator multiplies a quantity $O(|v|^{1+\alpha})$.
+In the numerator $g_{uv}=-b_z''(u)v/\lambda_z^2+O(v^2)$, $g_{vv}c=O(|v|^{1+\alpha})$, and $g_v c_v=c_v/\lambda_z+O(|v|^{1+\alpha})$.
+Consequently, with $v'=g(u,v)=v/\lambda_z+O(v^2)$,
+\[
+       \frac{c_{z',v}(f,g)}{v'}
+          =\frac{c_{z,v}(u,v)}v-\frac{b_z''}{\lambda_z}
+                   +O(|v|^\beta). \tag{28}\label{eq:28}
+\]
+Crucially $b_z''$ is constant across the disk axis.
+
+Compare the two points in \eqref{eq:26} by iterating backwards until the central vertical coordinate first reaches magnitude at least a small fixed $\zeta>0$.
+Throughout this procedure the pair stays on one expanding plaque and one point stays on the vertical axis.
+To see the uniform control, the inverse restricted to the expanding plaque contracts the horizontal coordinate by a factor $\le\kappa<1$ in a small disk, by \eqref{eq:24} and continuity, with zero mapped to zero.
+The vertical axis grows under the inverse by factors in a fixed compact subinterval of $(1,\infty)$.
+The other height is comparable to the axis height by \eqref{eq:27}.
+These facts also keep all intermediate arcs in the charts, taking $\zeta$ and the working interval small with a margin.
+
+The number of steps tends to infinity uniformly as $|t|\to0$.
+At the last step both heights are comparable to $\zeta$ and the horizontal separation tends to zero.
+
+The difference of the two quotients there tends to zero by uniform continuity away from height zero.
+In transporting the difference back via \eqref{eq:28} the constant terms cancel and the errors sum to $O(\zeta^\beta)$ by geometric growth.
+Let $\zeta\downarrow0$ after taking the limsup.
+This proves \eqref{eq:26}.
+
+Now use the two axes to label plaques.
+Let $U(s,v)$ solve $U_v=a(U,v)$, $U(s,0)=s$.
+At the intersection $(u,v)$ given by $u=U(s,v)$, $v=V(u,t)$, the positive reduced area density in the labels $(s,t)$ is
+\[
+ J_z(s,t)=\frac{U_s(s,v)V_t(u,t)}{1-a(u,v)c(u,v)} .
+\]
+The formula follows by implicit differentiation.
+It gives $J_z(s,0)=1$.
+The logarithms of the numerator factors are the integrals of $a_u(U(s,w),w)$ from $0$ to $v$ and of $c_v(w,V(w,t))$ from $0$ to $u$, respectively.
+The first equals $t A_z'(s)+o(|t|)$ by \eqref{eq:27} and H\"older regularity.
+By \eqref{eq:26} the second equals $s c_v(0,t)+o(|t|)$.
+Indeed replacing $V(w,t)$ by $t$ in the multiplier of $c_v(0,t)/t$ costs $O(|t|^{2\alpha})=o(|t|)$ and $u-s=O(|t|)$.
+The denominator contributes $O(|t|^{1+\alpha})$.
+We have proved
+\[
+ \log J_z(s,t)-\log J_z(0,t)
+   =t\big(A_z'(s)-A_z'(0)\big)+s c_v(0,t)+o(|t|) \tag{29}\label{eq:29}
+\]
+uniformly.
+No bound on $c_v(0,t)/t$ is required.
+
+\subsection{Rescaling an arbitrary rectangle}
+
+Take the central point of $I$ and the label $y_1$ as the origin of a disk as above.
+The change of product labels is separate in the two coordinates, with derivatives bounded above and below in absolute value, uniformly for the small original rectangles by compactness.
+On the expanding axis the $x$ interval now has two half lengths comparable to $r$, and $y_2$ gives an initial vertical coordinate of size comparable to $|y_2-y_1|$.
+Iterate \eqref{eq:24} until the product $L$ of expanding factors first exceeds $r_1/r$ for a small fixed $r_1>0$.
+The resulting horizontal interval contains a fixed central interval and lies in a slightly larger fixed small interval.
+The final height $t$ of the second plaque satisfies
+\[
+                     |t|\asymp |y_2-y_1|/L\asymp r|y_2-y_1| .
+\]
+Indeed the one-step vertical map on the axis is $v\mapsto v/\lambda_z+O(v^2)$, with summable relative errors along the contraction.
+At each intermediate step the rectangle lies inside the working disks by the axis bounds and uniform local product geometry.
+A transverse map sends plaque labels to plaque labels separately, so on the rectangle it acts by the two axis maps.
+Area invariance cancels the horizontal Jacobian in $D(x)$, and the vertical Jacobians contribute a constant independent of $x$.
+Thus up to an additive constant $D(x)$ is exactly $\log J_{F^n z}(s,t)-\log J_{F^n z}(s,0)$ with $s$ the rescaled horizontal label.
+The derivative of $s$ with respect to $x$ is comparable in magnitude to $1/r$.
+
+Divide \eqref{eq:29} by $t$.
+On the fixed central interval the result, up to a constant, has the form $A_{F^nz}'(s)+m s+o(1)$, with $m$ arbitrary.
+After subtraction of any constant, this has modulus bounded below by a fixed positive number on an interval of fixed positive length.
+For bounded $m$ use the uniform distance from affine functions of Section~5.3 and uniform continuity.
+For large $|m|$ use the uniform bound on $A_z'$ and one of the two outer quarters of the central interval.
+The errors tend to zero uniformly as $r\to0$.
+Pulling back proves \eqref{eq:23}.
+The proof applies with both time directions. $\square$
+
+\section{The fourth moment and a common set with small sums}
+
+We give the finite argument including the resolution losses from H\"older regularity.
+For a fixed interval of scales let
+\[
+ \begin{gathered}
+       0<2\ell<a,\quad a+5\ell<1,\quad b=a+\ell,\\
+       R=h^a,\quad S=h^b,\quad s=h^\ell,\quad D=h/S,\quad D'=h/R=sD,\\
+       A=h^{-f(a)},\quad M=h^{-[f(b)-f(a)]},\quad
+       Q_0=h^{-g(1-b)},\quad W=h^{-[g(1-a)-g(1-b)]}=s^{-1}/M .
+ \end{gathered} \tag{30}\label{eq:30}
+\]
+Use $J\in C^\alpha$ with $\alpha=3/4$.
+Then $R^\alpha=o(s)$, $D^\alpha=o(s^3)$, $1\le M\le s^{-1}$.
+The last identity for $W$ uses \eqref{eq:20}.
+For nominal scale $r$ take the half-open dyadic grid of length in $(r/2,r]$, nested over these scales.
+In this section $M$ denotes a number, and the paths dictate the following counts, all up to subpower factors.
+At input scale $R$ there are at most $A$ parents with at most $M$ occupied children at scale $S$ each.
+The corresponding output scales $D,D'$ admit at most $Q_0$ parents and $W$ children per parent.
+The key equality is $MW=s^{-1}$, so the cost of a fourth moment in the input variable can be compared with the number of output cells.
+
+\begin{moment} From any large restriction in \eqref{eq:22} one can find two input $R$-intervals with centers $y_1,y_2$, $|y_1-y_2|\succeq 1$, and sets $U_1,U_2$ of normalized occupied $S$-centers in the two parents, of sizes $\preceq M$ and spacing $\ge s/2$.
+Normalization subtracts the parent center and divides by $R$.
+There are $\succeq Q_0$ actual row representatives $x$ in distinct $D$-cells each containing $\succeq N_X/Q_0$ rows of the restriction.
+For each such $x$ there is a graph with $\succeq M^2$ edges in $U_1\times U_2$ whose edge values
+\[
+             u+\lambda_x v,\qquad
+             \lambda_x=\frac{J(x,y_2)}{J(x,y_1)} \tag{31}\label{eq:31}
+\]
+can be covered by $\preceq M$ balls of radius $s$.
+All $\lambda_x$ lie in a fixed compact subinterval of $(0,\infty)$.
+The conclusion holds in reverse as well, with paths, reference sizes and sides exchanged.\end{moment}
+
+\begin{proof} For each occupied input parent $I$ set
+\[
+ H_I(x)=(A/N_Y)\sum_{y\in Y'\cap I} b_y e^{i\Phi(x,y)/h}.
+\]
+There are $\preceq A$ parents, and their normalized absolute weights are each $\preceq 1$ by \eqref{eq:16}.
+Equation \eqref{eq:22} gives $\sum_{x,I}|H_I(x)|\succeq A N_X$.
+Thresholding gives $\succeq N_X$ rows each with $\succeq A$ parents having $|H_I|\succeq 1$.
+For example if a common loss bound is $K\to\infty$ of subpower size, discarding entries below $K^{-6}$ and rows with fewer than $K^{-6}A$ surviving entries costs $O(K^{-4}AN_X)$.
+By \eqref{eq:21}, $f(t),g(t)\ge c t$ on a fixed initial interval for some $c>0$.
+
+A ball of radius $h^t$ for small $t<a$ meets $\preceq Ah^{ct}$ parents.
+Take $t=t_h\downarrow0$ slowly enough that this is less than half the selected number and $R=o(h^{t_h})$.
+Averaging over the $\preceq A^2$ pairs leaves two such separated parents $I_1,I_2$ with $\succeq N_X$ common rows.
+
+There are $\preceq Q_0$ occupied $D$-cells.
+Discard those with population below a small subpower fraction of $N_X/Q_0$, retaining at least half the common rows.
+Each $D'$-interval contains $\preceq N_X/(Q_0 W)$ rows.
+A maximal $D'$-separated set of remaining common rows thus has size $\succeq Q_0W$.
+
+Removing the central phase of a parent leaves derivative bounded by $\preceq R/h$ by \eqref{eq:12}.
+Both absolute sums stay $\succeq 1$ on disjoint intervals of radius a sufficiently small subpower multiple of $D'$ about these rows.
+In each of their $D$-cells $C$ take a nonnegative smooth bump $\psi_C$ of scale $D$ centered at one of the rows, equal to one on a fixed enlargement covering all such intervals from that cell.
+The sum over bumps of the integrals of $|H_{I_1} H_{I_2}|^2$ satisfies
+\[
+          \sum_{\text{cells }C}\int \psi_C\,|H_{I_1}H_{I_2}|^2\,dx
+                         \succeq Q_0 W D'=Q_0D/M . \tag{32}\label{eq:32}
+\]
+
+Expand the square.
+The phase $\Psi$ is a sum of two differences, each between two inputs in the same parent.
+Its first derivative varies by $O(RD^\alpha)$ on the bump, by integrating $\Phi_{xy}$ along the two input segments.
+Linearization at the representative $x$ therefore costs $O(RD^{1+\alpha}/h)=O(D^\alpha/s)=o(s^2)$ in the exponential.
+Summed against the absolute weights this is $o(D/M)$ per bump even with subpower losses.
+The affine integral is bounded by
+\[
+                       C_N D(1+|\Psi'(x)|/S)^{-N}.
+\]
+Given three inputs, the normalized weight of possible fourth inputs with $|\Psi'(x)|\le B S$ is $\preceq B/M$ for $B\ge1$, by the one-sign lower bound in \eqref{eq:12} and \eqref{eq:16} on each $S$-cell.
+Summing dyadic shells gives an upper bound $\preceq D/M$ and an extra $O(B^{1-N})$ factor beyond $B S$.
+Take a subpower $B$ large enough to discard less than half the lower bound \eqref{eq:32} after including the linearization error.
+Averaging leaves $\succeq Q_0$ bumps with near-term contribution $\succeq D/M$ apiece.
+
+Replace inputs by their $S$-centers in $\Psi'$, costing $O(S)$.
+Expand each parent about its center to first order with error $O(R^{1+\alpha})=o(S)$.
+Division by $R\Phi_{xy}(x,y_1)$ gives
+\[
+                 |u+\lambda_x v-u'-\lambda_x v'|\lesssim (B+1)s .
+\]
+The normalized $S$-cell weight bound forces $\succeq M^3$ center quadruples.
+
+Each first pair has $\preceq M$ partners by spacing and invertibility.
+Hence $\succeq M^2$ pairs have $\succeq M$ partners, by discarding counts below half the lower total divided by an upper bound on the number of first pairs.
+Keep those as edges.
+Values separated by more than twice the tolerance have disjoint partner sets among $\preceq M^2$ pairs, so there are $\preceq M$ such separated values.
+Subdivision at $s$ costs a subpower factor.
+This proves the assertion.\end{proof}
+
+\paragraph{A Fourier grid attaining the order of \eqref{eq:32}.} To see why the rest of the argument is necessary, take $\Phi=2\pi xy$, $h=2^{-32m}$ and both grids $\{j/N:0\le j<N\}$ with $N=2^{16m}$ and unit weights.
+This is a model for the finite statement only.
+Every summand in \eqref{eq:22} is one.
+The profiles $f(t)=g(t)=\min(t,1/2)$ satisfy \eqref{eq:16}, \eqref{eq:20} and \eqref{eq:21}.
+Choose $a=15/32$, $b=17/32$.
+Then $D=R$, $M=W=2^m$, $D'=S$ and a parent contains $M$ consecutive points.
+Apart from the central phase, both normalized parent sums have the absolute value of $M^{-1}\sum_{j=0}^{M-1}e^{2\pi i jNx}$.
+Since $DN=M$, their product squared has exact average on every $D$-interval
+\[
+ \frac{1}{M^4}\left(M^2+2\sum_{k=1}^{M-1}k^2\right)
+                  =\frac{2}{3M}+\frac{1}{3M^3}.
+\]
+This follows by integrating each nonconstant Fourier term over an integer number of periods.
+Thus \eqref{eq:32} has the right order.
+The single ratio $\lambda_x=1$ permits small sums in both directions, and \eqref{eq:23} fails.
+This identifies the precise point where the geometric lemma is needed.
+
+\subsection{Common input set}
+
+There exist $U\subset U_1$ of size $\asymp_{\!*} M$, a pivot row $x_0$ and a subfamily $\mathcal X$ of $\succeq Q_0$ representatives with
+\[
+     N_s(U+U)+N_s(U+Z_xU)\preceq M,\qquad Z_x=\lambda_x/\lambda_{x_0}
+                            \quad(x\in\mathcal X). \tag{33}\label{eq:33}
+\]
+We give the extraction because the same rows will be used again in Section~7.
+Parameters are counted with multiplicity, uniformly on representatives.
+Let $K\to\infty$ be a subpower bound for all losses of the assertion, chosen with $K\ge 12$ throughout.
+Edges of probability below $K^{-4}$ contribute at most $M^2/K^2$ in expectation.
+Choose a pivot with at least $M^2/(2K)$ popular edges.
+In this popular graph delete rows of degree below $M/K^3$, leaving at least $M^2/(3K)$ edges.
+
+Call row pairs bad if they have fewer than $M/K^{40}$ common neighbors.
+Summing bad-pair counts over column neighborhoods gives at most $M^3/K^{38}$.
+At least $M/(4K^2)$ columns have degree $\ge M/K^3$ since the maximum is $KM$.
+One such neighborhood $U_*$ has at most $M^2/K^{30}$ bad pairs.
+Remove its rows with more than $M/K^{10}$ bad partners there, losing at most $M/K^{20}$ rows.
+This gives $U$ of size at least $M/K^4$.
+
+Take $V$ to be the columns with at least $M/K^9$ neighbors in $U_*$.
+Of at least $M^2/K^6$ edges leaving $U_*$, at most $M^2/K^{19}+M^2/K^8$ are lost, so $|V|\succeq M$ and $\succeq M^2$ popular edges survive on $U\times V$.
+
+For $u\in U,v\in V$ there are at least $M^2/(2K^{49})$ walks $u,v_1,u_1,v$ in the pivot graph, using good partners of $u$ among the neighbors of $v$.
+Alternating the three edge values gives $u+\lambda_{x_0}v$.
+For a maximal $s$-separated list of these outputs fix one witness per output.
+A triple of covering balls permits $O(1)$ separated outputs and then $O(1)$ intermediate pairs for each witness by spacing.
+Dividing the triple count by the walk count gives $N_s(U+\lambda_{x_0}V)\preceq M$.
+Ruzsa's triangle inequality through $-\lambda_{x_0}V$ gives $N_s(U-U)\preceq M$.
+
+Popularity now gives $\succeq Q_0$ representatives with $\succeq M^2$ edges on $U\times V$.
+For each of these, each $u,v\in U$ and retained edge $(a',b')$, write
+\[
+ u-Z_x v=(a'+\lambda_x b')-(a'-u)-Z_x(\lambda_{x_0} b'+v).
+\]
+The same triple count, with the second and third balls determining the edge up to bounded multiplicity given the witness, gives $N_s(U-Z_xU)\preceq M$.
+
+For clarity on the signs, round each set separately to the $s$-grid.
+For a fixed number of summands the resulting cardinality and the true cover are comparable up to constants.
+With rounded $C=U\cup Z_xU$ we have $|U-C|\preceq |U|$.
+Choose nonempty $P\subset U$ minimizing $\gamma=|P-C|/|P|$.
+Then $|P-C+F|\le\gamma |P+F|$ for every finite $F$.
+Add translates $P+z$ in order.
+If $E\subset P$ translates to already covered points, $E-C+z$ is already covered in the enlarged union, so the new contribution is at most $|P-C|-|E-C|\le\gamma(|P|-|E|)$.
+Take $F=-C$ to bound $|C+C|\le\gamma^2 |P|$.
+The triangle inequality used above is $|A-C||B|\le |A-B||B-C|$, by fixing a witness for each difference and inserting each $b\in B$.
+This proves \eqref{eq:33}, including the sum with positive sign.
+
+\section{Many ratios at intermediate resolutions}
+
+The multipliers in \eqref{eq:33} are indexed by many rows, but several rows could give nearly the same multiplier.
+We use \eqref{eq:23} to control this multiplicity at every intermediate scale.
+Apply the row alignment of Section~4 \emph{before} Section~6.
+Include in $X^*$ every aligned row in the $D$-cells of the selected representatives $\mathcal X$ in \eqref{eq:33}.
+In detail, if $T_0>0$ is the rotated real sum before alignment and $n_0$ is the initial row count, each retained row has real contribution at least $T_0/(2n_0)$.
+Each of the $\succeq Q_0$ distinct selected cells contains $\succeq N_X/Q_0$ aligned rows by construction in Section~6.
+Thus $|X^*|\succeq N_X$ and the real sum on $X^*$ is at least $|X^*|T_0/(2n_0)\succeq N_XN_Y$.
+The same columns work.
+The representatives alone might be too few for this inference.
+
+We will show for some constant $\kappa>0$,
+\[
+       N_\rho(\{Z_x:x\in\mathcal X\})\succeq \rho^{-\kappa}
+                           \qquad(s\le\rho\le1). \tag{34}\label{eq:34}
+\]
+A H\"older upper estimate in $x$ alone would not imply this lower estimate.
+
+\subsection{A consequence of Shmerkin's inverse theorem}
+
+\begin{porous} For fixed $c_1,\eta_1>0$ and $C_1<\infty$ there is $\gamma>0$ such that the following holds at all sufficiently small scales $\Delta$.
+Suppose $P$ is $\Delta/2$-separated in a bounded unit interval, $|P|\ge\Delta^{-c_1}$, and $N_\Delta(P+P)\le\Delta^{-\gamma}|P|$.
+If $P$ is covered by $m$ sets each having a hole of relative length $\eta_1$ in every interval of length between $C_1\Delta$ and one contained in the parent, then
+\[
+                              m\ge\Delta^{-\gamma}. \tag{35}\label{eq:35}
+\]
+Fixed rescalings of the parent and resolution are harmless.\end{porous}
+
+\begin{proof} If $m<\Delta^{-\gamma}$, one of the porous sets contains a subset $P_1$ of size at least $\Delta^\gamma |P|$.
+Round it to a dyadic grid of mesh $2^{-n}\asymp\Delta$, choosing $n$ a multiple of a fixed large block length $L_1$.
+One may use the next finer grid, with ratio of the two resolutions bounded in terms of $L_1$.
+Translate and scale the parent to $[0,1)$, treating any endpoint by the adjacent inner grid point.
+The rounded set $A_1$ has comparable size, with
+\[
+                    |A_1+A_1|\le 2^{(2\gamma+o(1))n}|A_1|.
+\]
+Indeed $|P|\le\Delta^{-\gamma}|P_1|$ and each $\Delta$-ball in the original sumset meets $O_{L_1}(1)$ grid sums after rounding.
+Rounding preserves holes with half the relative length down to a larger fixed multiple of $\Delta$.
+Consequently for a dyadic interval of length $r$ in the unit parent the number of occupied children at depth $L_1$ is at most $C 2^{(1-\eta_2)L_1}$ if $2^{-L_1}r$ exceeds that multiple, for fixed $\eta_2>0$.
+Indeed every sufficiently long dyadic interval loses at least one child after a fixed number $k$ of generations with $2^{1-k}$ less than the relative hole size.
+Iterate the bound $2^k-1$ and handle fewer than $k$ leftover generations.
+Here $C,\eta_2$ are independent of $L_1$.
+
+Apply the one-dimensional case of Shmerkin's inverse theorem \cite[Theorem~1.5]{Sh}.
+First take $\delta_1<\min(c_1/8,\eta_2/4)$.
+Choose the block length $L_1$ large enough for the theorem and the preceding estimate on the children of each interval. Require also that $2/L_1<c_1/4$.
+With these parameters fixed, take an admissible doubling exponent $\sigma_1$ and then $\gamma<\min(c_1/8,\sigma_1/3)$.
+
+The theorem gives a uniform subset of size at least $2^{-\delta_1 n}|A_1|$.
+At each block either every occupied interval has at least $2^{(1-\delta_1)L_1}$ occupied children, or its points lie within one child length of a point and meet at most four children.
+The first alternative is impossible except in a bounded number of final blocks by the hole count, since $C 2^{(1-\eta_2)L_1}<2^{(1-\delta_1)L_1}$.
+Thus the subset has size at most $2^{(c_1/4)n+O_{L_1,C_1}(1)}$, whereas its lower size is $2^{(c_1-\gamma-\delta_1)n-O_{L_1}(1)}$.
+This proves \eqref{eq:35}.\end{proof}
+
+\subsection{Applying the moment a second time}
+
+Fix $0<\tau\le\ell$ sufficiently small and put $\rho=h^\tau$.
+A cover of the $Z_x$'s at resolution $\rho$ gives the same number of bands
+\[
+             |\log J(x,y_2)-\log J(x,y_1)-d_i|\le C\rho \tag{36}\label{eq:36}
+\]
+covering $X^*$.
+Indeed $\lambda_x$ is bounded above and below, and moving from a representative to a row in its cell costs $O(D^\alpha)=o(\rho)$ by \eqref{eq:30}.
+By \eqref{eq:23} each such band is uniformly porous on scales from $C'\rho/|y_2-y_1|$ to $r_*$.
+The separation is $\succeq 1$.
+
+Use the fourth moment lemma with the variables interchanged and the \emph{first} bound in \eqref{eq:33} on the large restriction with $X^*$ as input.
+The split identity in the reversed direction follows by solving \eqref{eq:20} for $f$.
+One may transpose the sum in \eqref{eq:22} without changing the weights on its points.
+Choose
+\[
+ a'=\tau/2,\quad \ell'=\tau/6,\quad b'=2\tau/3,\quad
+ R'=h^{a'},\quad S'=h^{b'},\quad \Delta=S'/R'.
+\]
+The conditions \eqref{eq:30} hold for small $\tau$.
+By \eqref{eq:21},
+\[
+                g(b')-g(a')\ge (p/2)\ell'
+\]
+for every sufficiently small fixed $\tau$.
+We obtain a $\Delta/2$-separated set $P$ of normalized $S'$-centers inside one $R'$-parent of the rows, with
+\[
+         |P|\asymp_{\!*} h^{-[g(b')-g(a')]},\qquad
+                            N_\Delta(P+P)\preceq |P|.
+\]
+No ratio estimate was used to get this small sum.
+Each center has a witness row in $X^*$ within $O(S')$ before normalization.
+Since $\rho/|y_2-y_1|=o(S')$, even the $O(S')$ neighborhoods of the bands in \eqref{eq:36} have holes of a fixed relative size on every interval in the parent of length at least $C'' S'$ for a sufficiently large fixed $C''$.
+Indeed trim both ends of the hole in \eqref{eq:23}.
+All parent intervals here are eventually inside the slightly enlarged product chart.
+After rescaling, \eqref{eq:35} applies with $c_1=p/3$, since $\tau$ is fixed.
+Hence the cover needs at least $\Delta^{-\gamma}=\rho^{-\gamma/6}$ intervals.
+The exponent is independent of the chosen small $\tau$.
+
+To pass to \eqref{eq:34}, fix $0<\tau_0\le\ell$ so the argument holds through $\tau_0$.
+By monotonicity, for $\tau_0\le\tau\le\ell$ one can decrease the exponent to $(\gamma/6)\tau_0/\ell$.
+For all intermediate real exponents the lower bound with a uniform subpower factor follows by a fixed finite mesh in $[0,\ell]$ of arbitrarily small spacing, using the left neighboring exponent and the trivial bound at zero.
+This proves \eqref{eq:34}.
+In particular this step does not assume lower bounds at every microscopic scale for the initial paths.
+
+\section{Expansion and the endpoint contradiction}
+
+Take any fixed $0<c_2<p$ and any interval as in \eqref{eq:30} on which
+\[
+            f(a+t)-f(a)\ge c_2 t\qquad(0\le t\le\ell). \tag{37}\label{eq:37}
+\]
+For $U$ in \eqref{eq:33}, $0\le t\le\ell$ and $\rho=h^t$, we have
+\[
+ \frac{|U\cap B(z,\rho)|}{|U|}\preceq h^{f(a+t)-f(a)} .
+\]
+Indeed a center in the ball has an occupied witness within $O(S)$ before division by $R$.
+Use \eqref{eq:16} on a fixed enlargement at scales $a+t,b$, then divide by the lower bound on $|U|$.
+Hence
+\[
+                       N_\rho(U)\succeq\rho^{-c_2}
+                                       \quad(s\le\rho\le1).
+\]
+Together with \eqref{eq:34} this verifies both entropy-growth hypotheses of the expansion theorem of Weikun He \cite{He} (\href{https://arxiv.org/abs/1611.09639}{Theorem~3 in \textup{arXiv:1611.09639}}) on the real line.
+More explicitly, if $\sigma_0=(f(b)-f(a))/\ell<1$, choose $\sigma_0<\sigma'<1$, and an exponent smaller than $\min(\kappa,c_2)$ in that theorem.
+With its $\varepsilon>0$ at resolution $s$, both covering bounds dominate $s^\varepsilon \rho^{-\min(\kappa,c_2)/2}$ on taking the latter half-minimum as exponent.
+For $\rho>1$ this is trivial.
+The sets are bounded, $N_s(U)\le s^{-\sigma'-\varepsilon}$ for small $h$, and there is no proper nonzero linear subspace of $\mathbb R$.
+The conclusion is
+\[
+              N_s(U+U)+\max_{x\in\mathcal X} N_s(U+Z_xU)
+                            \ge s^{-\varepsilon}N_s(U).
+\]
+Spacing gives $N_s(U)\asymp |U|\asymp_{\!*} M$, contradicting \eqref{eq:33}.
+Since $f$ is 1-Lipschitz, necessarily $f(b)-f(a)=\ell$.
+Thus $f$ has slope one on the entire interval.
+The conclusion concerns a fixed limiting path, so it holds on every fixed interval satisfying \eqref{eq:30}, \eqref{eq:37}, without a simultaneous choice of the finite subsets.
+
+Finally $f(t)-c_2t>0$ for $0<t\le t_0$ small by \eqref{eq:21}.
+A minimum on $[u,t_0]$ is attained at a point $a\to0$ as $u\downarrow0$.
+Fix such a sufficiently small positive $a$ and then a short positive length satisfying \eqref{eq:30} and $a+\ell<t_0$.
+This gives \eqref{eq:37}, so slope one starts at $a$.
+Let $b_*$ be the supremum of the endpoints up to which it continues from $a$.
+Continuity includes $b_*$.
+
+If $b_*<1$, start a distance $v>0$ to its left and take length $(1+\theta)v$ with $0<\theta<1/c_2-1$.
+For sufficiently small $v$ the interval satisfies \eqref{eq:30}, and its first $v$ has slope one.
+Monotonicity gives \eqref{eq:37} on the remainder because $v>c_2(1+\theta)v$.
+The conclusion extends slope one past $b_*$, a contradiction.
+Hence $f'_-(1)=1$, contradicting $f'_-(1)=1-p$ with $p>0$.
+This proves \eqref{eq:1} for connected oriented surfaces.
+
+\subsection{Covers, components and the additive constant}
+
+For a connected nonorientable surface take its oriented double cover with the pulled-back metric.
+Pull back each state and divide by $\sqrt2$.
+The norm and residual are preserved.
+Along a further subsequence, a limit upstairs projects to the specified limit downstairs by local quantization in evenly covered charts.
+The unstable rate integrals agree.
+The entropy of the time-one map agrees as well, since conditional on a base point there are only two possible names of any given length for any partition upstairs.
+Hence the relative entropy is zero.
+The same positive constants work downstairs.
+
+A compact surface has finitely many components.
+Pass to a subsequence along which each squared component norm converges.
+On every component with positive limiting weight, the restriction divided by its norm has residual $o(h/L)$ and realizes the normalized component of the limit.
+Both the entropy and $D_\mu$ are affine in this decomposition.
+Take the minimum of the finitely many multiplicative constants and multiply by the minimum of the finitely many lower rates $\rho_*$ on the oriented covers.
+This gives a single $\varepsilon_g>0$ in \eqref{eq:1} for every limit on the original surface. $\square$
+
+\section{Stability at a small fixed logarithmic width}
+
+\begin{corollary} On the same fixed surface there are $b_g>0$ and $e'_g>0$ such that every semiclassical measure of normalized states satisfying, eventually,
+\[
+      \|(-h^2\Delta_g-1)u_h\|_2\le b_g h/\log(1/h)
+\]
+has $h_\mu(G^1)\ge(1/2+e'_g)D_\mu$.
+In particular the conclusion holds for states spectrally supported in the interval of this radius about energy one.
+The norm bound allows spectral tails.\end{corollary}
+The size of the entropy gain may decrease when a positive width is allowed.
+For logarithmic spectral windows, Eswarathasan \cite{E} (see \href{https://arxiv.org/abs/2102.13528}{Theorem~1.2.3 in \textup{arXiv:2102.13528}}) gives a lower bound with losses depending on the width and maximal expansion.
+
+\begin{proof} Only the translation of observations used a residual of order $o(h/L)$.
+We estimate its effect before passing to the limiting path laws.
+Work first on a connected oriented surface.
+Negating the corollary gives, for each $j$, a sequence at width coefficient $1/j$ realizing a limit of ratio below $1/2+1/j$.
+The residual at each stage is $o(h)$, so probability, shell localization and classical invariance still hold.
+Keep all choices and the order of limits in Section~1.
+
+The clocks can be chosen between $\rho_*/2$ and $2\rho^*$ on $Y$.
+Extend them by convex interpolation with one away from the shell.
+By sharp G\aa{}rding at \emph{fixed} $j$, for all sufficiently small $h$ depending on $j$, $\|C_j\|+\|C_j^{-1}\|$ is bounded by a single constant depending only on the original metric.
+No uniform bound for their symbol derivatives is required.
+Since $p_0$ is fixed, the functional calculus in Section~1.2 gives, with $C_0$ independent of $j$,
+\[
+ \|Qv\|\le C_0 h/(jL), \qquad
+ \sup_{|s|\le 2L}\|U(s)v-v\|\le 2C_0/j. \tag{38}\label{eq:38}
+\]
+In particular $\chi(Q)^k v=v+o_h(1)$ at each stage for each fixed $k$.
+The notation $o_h(1)$ in this section allows dependence on the stage.
+For any one bounded observation $B$ and $|s|\le 2L$ we have
+\[
+ |\langle U(-s)BU(s)v,v\rangle-\langle Bv,v\rangle|
+                 \le (4C_0/j)\|B\|. \tag{39}\label{eq:39}
+\]
+
+Before using any translations, take the exact limiting laws at fixed $j$ for forward paths, backward paths and each required pair of short values.
+Denote these by $\mathcal P_j,\mathcal B_j,\mathcal S_{j,t}$.
+The short law exists by centering the entire interval $[-t,t]$ at zero, using $2t<r_j$.
+Positivity, agreement of moments with the product tests and normalization follow from Sections~1.4 and~3.1, with \eqref{eq:38} used only for the cutoff.
+Take a common subsequence for the countable test algebras.
+In particular these are genuine probability laws without an error attached to their masses.
+
+For the following comparisons let $H$ have law $\mathcal P_j$.
+Test each comparison by a fixed smooth function of finitely many values bounded in absolute value by one on the common range.
+Compare the expectations of the two indicated tests.
+
+\begin{itemize}
+\item The increments $H(s+t_i)-H(s)$ and $H(t_i)$ for $s,t_i\ge0$ and $s+\max_i t_i\le r_j$ differ in law on such tests by at most $4C_0/j$.
+\item The backward law $\mathcal B_j$ and the law of $H(r_j)-H(r_j-\cdot)$ satisfy the same comparison.
+\item The law $\mathcal S_{j,t}$ in forward, backward order and the law of $(H(2t)-H(t),H(t))$ satisfy the same comparison.
+\end{itemize}
+
+Indeed shift by $sL$, $r_j L$ or $tL$ with the appropriate sign, rounded to a block multiple.
+By the polynomial representation in Section~1.4 the corresponding translated \emph{single test} is the other test up to $o_h(1)$ in operator norm.
+Endpoint errors are $O_j(T/L)$ for fixed smooth tests.
+By \eqref{eq:10} and common centering the original test has norm at most $1+o_h(1)$.
+Apply \eqref{eq:39} once, then send $h\to0$.
+For the first moment of $H(t)$, apply \eqref{eq:39} to each ordinary block of $a$ in Section~1.3.
+The coefficients are nonnegative and sum to $t$, so
+\[
+         |\mathbb E H(t)-t\nu_j(a)|\le C_1t/j
+\]
+with $C_1$ independent of $j$, since $\|a\|_\infty$ stays bounded.
+
+Use the actual stage laws for sampling the matching couplings in Section~3.1.
+Disjoint forward supports at $t$ exclude an edge, and we can still reorder the short factors up to $o_h(1)$. Neither step uses translation.
+In particular no error $O(1/j)$ has been allocated to individual cells or to individual edges.
+Hall's inequality at that stage is exact in the $h$ limit.
+Equations \eqref{eq:10} and \eqref{eq:38} give the energy bound for the matched vectors. The lower bound in \eqref{eq:11} need only be positive for each fixed stage.
+
+Extend the paths constantly to one and take subsequential limits as in Section~3.1.
+The three comparisons imply stationarity of increments, the exact reversed marginal and \eqref{eq:15} in the limit.
+One first uses times interior to the windows, then the common Lipschitz bound at the endpoints.
+The mean is $mt$ with $m\le1/2$ by \eqref{eq:3}, \eqref{eq:6} and the first moment comparison.
+For the support pairs the diagonalization in Section~3.2 again absorbs all stage-dependent constants.
+Thus \eqref{eq:16}--\eqref{eq:21} and the contradiction in Sections~4--8 hold without change.
+No continuity of entropy under weak convergence is needed.
+
+Pass to the oriented cover as in Section~8.1.
+For $N$ connected components let $b$ be the minimum of their allowable widths, $m>0$ the minimum of their additive gains, and $B$ the maximum of their upper rates $\rho^*$.
+Choose $0<\xi<1$ with $N\xi(m+B/2)\le m/2$ and give the whole surface width $b\sqrt{\xi}/2$.
+
+For a component of limiting mass at least $\xi$, its state norm is eventually at least $\sqrt{\xi}/2$, so normalization keeps the residual within its allowable width.
+On the remaining components the difference $h_\mu-D_\mu/2$ for a normalized limit is bounded below by $-B/2$ just by nonnegative entropy.
+Their total limiting weight is at most $N\xi$.
+Affineness gives a total additive gain at least $m-N\xi(m+B/2)\ge m/2$, hence a multiplicative gain at least $m/(2B)$.
+This proves the corollary.\end{proof}
+
+\paragraph{Scope.} The argument gives no numerical width or gap. Two features are specific to surfaces.
+A scalar speed can normalize a determinant in higher dimensions without normalizing the individual expanding directions.
+The propagation of smoothness from an arc in Section~5.3 and the scalar sumset argument in Sections~7--8 both use that the expanding direction is one-dimensional.
+
+The accompanying script checks finite examples of the Jacobi identities, derivative counts, path constraints and sumset estimates. The proof uses no numerical input.
+
+\begin{samepage}
+\section*{Acknowledgments}
+Qian Peng and Peiwei Wu conceived the research program, formulated the proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
+
+\end{samepage}
+\begingroup
+\small
+\begin{thebibliography}{DJN}
+\raggedright
+\setlength{\itemsep}{3pt}
+
+\bibitem[Ab]{Ab}
+L.~M.~Abramov, On the entropy of a flow,
+\emph{Dokl. Akad. Nauk SSSR} \textbf{128} (1959), 873--875.
+
+\bibitem[A]{A}
+N.~Anantharaman, \doi{10.4007/annals.2008.168.435}{Entropy and the localization of eigenfunctions},
+\emph{Ann. of Math.} (2) \textbf{168} (2008), no.~2, 435--475.
+
+\bibitem[AKN]{AKN}
+N.~Anantharaman, H.~Koch and S.~Nonnenmacher,
+\doi{10.1007/978-90-481-2810-5_1}{Entropy of eigenfunctions},
+in \emph{New Trends in Mathematical Physics}, V.~Sidoravicius (ed.), Springer, Dordrecht, 2009, 1--22.
+Theorem~4 and formulas (6), (9) correspond to Theorem~2.1 and (2.3), (2.6) in \href{https://arxiv.org/abs/0704.1564}{arXiv:0704.1564}.
+
+\bibitem[AN]{AN}
+N.~Anantharaman and S.~Nonnenmacher,
+\doi{10.5802/aif.2340}{Half-delocalization of eigenfunctions for the Laplacian on an Anosov manifold},
+\emph{Ann. Inst. Fourier (Grenoble)} \textbf{57} (2007), no.~7, 2465--2523.
+
+\bibitem[CD1]{CD}
+A.~Cohen, \href{https://calendar.math.yale.edu/event/improved-entropy-bound-compact-hyperbolic-surfaces}{An improved entropy bound for compact hyperbolic surfaces},
+Yale University colloquium, December 7, 2026. Joint work with S.~Dyatlov.
+
+\bibitem[CD2]{NUP}
+A.~Cohen and S.~Dyatlov, Nonlinear uncertainty principle, \arxiv{2610.37549} (2026).
+\bibitem[DP]{DP}
+V.~J.~Donnay and C.~C.~Pugh, \href{https://www.numdam.org/item/AST_2003__287__61_0/}{Anosov geodesic flows for embedded surfaces}, \emph{Ast\'erisque} \textbf{287} (2003), 61--69.
+
+\bibitem[DJN]{DJN}
+S.~Dyatlov, L.~Jin and S.~Nonnenmacher,
+\doi{10.1090/jams/979}{Control of eigenfunctions on surfaces of variable curvature},
+\emph{J. Amer. Math. Soc.} \textbf{35} (2022), no.~2, 361--465.
+
+\bibitem[E]{E}
+S.~Eswarathasan, \doi{10.1007/s00220-025-05467-3}{Entropy of logarithmic modes},
+\emph{Comm. Math. Phys.} \textbf{406} (2025), no.~12, Paper No.~294.
+
+\bibitem[H]{He}
+W.~He, \doi{10.1007/s11854-019-0071-1}{Discretized sum-product estimates in matrix algebras},
+\emph{J. Anal. Math.} \textbf{139} (2019), no.~2, 637--676. See also \arxiv{1611.09639}.
+\bibitem[HK]{HK}
+S.~Hurder and A.~Katok, \href{https://www.numdam.org/item/PMIHES_1990__72__5_0/}{Differentiability, rigidity and Godbillon--Vey classes for Anosov flows},
+\emph{Publ. Math. Inst. Hautes \'Etudes Sci.} \textbf{72} (1990), 5--61.
+
+\bibitem[PW1]{PW}
+Q.~Peng and P.~Wu, \emph{A uniform gap above half entropy for quantum limits on closed hyperbolic manifolds}, Zenodo (2026), \doi{10.5281/zenodo.25679080}{doi:10.5281/zenodo.25679080}.
+
+\bibitem[PW2]{half}
+Q.~Peng and P.~Wu, \emph{The half-Ruelle entropy bound on closed Anosov manifolds}, Zenodo (2026), \doi{10.5281/zenodo.25679613}{doi:10.5281/zenodo.25679613}.
+\bibitem[R]{R1}
+G.~Rivi\`ere, \doi{10.1215/00127094-2010-056}{Entropy of semiclassical measures in dimension 2},
+\emph{Duke Math. J.} \textbf{155} (2010), no.~2, 271--335.
+
+\bibitem[Ru]{Ru}
+D.~Ruelle, \doi{10.1007/BF02584795}{An inequality for the entropy of differentiable maps},
+\emph{Bol. Soc. Brasil. Mat.} \textbf{9} (1978), no.~1, 83--87.
+
+\bibitem[S]{Sh}
+P.~Shmerkin, Inverse theorems for discretized sums and $L^q$ norms of convolutions in $\mathbb R^d$, \arxiv{2308.09846} (2023).
+\bibitem[WP]{WP}
+P.~Wu and Q.~Peng, \emph{A uniform gap above half entropy for quantum limits on closed hyperbolic three-manifolds}, Zenodo (2026), \doi{10.5281/zenodo.25676373}{doi:10.5281/zenodo.25676373}.
+
+\bibitem[Z]{Z}
+M.~Zworski, \doi{10.1090/gsm/138}{\emph{Semiclassical Analysis}},
+Graduate Studies in Mathematics \textbf{138}, American Mathematical Society, Providence, RI, 2012.
+
+\end{thebibliography}
+\endgroup
+\end{document}
