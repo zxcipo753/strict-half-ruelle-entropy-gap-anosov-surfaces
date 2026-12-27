@@ -329,7 +329,7 @@
     "line": 60,
     "kind": "theorem"
   },
-  "SurfaceGap.strictFromCouplings": {
+  "SurfaceGap.couplingObstruction": {
     "module": "SurfaceGap.Selection",
     "line": 120,
     "kind": "theorem"

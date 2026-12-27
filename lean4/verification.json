@@ -6,12 +6,12 @@
   "reference_sha256": {
     "main.tex": "9f4a1fc11bfe4f4677de0d25a04655604d5f7e3f3f13878a5b05f525b17563b0",
     "verify.py": "a50fed805cc78584dc6f6ba8418885f83fa034e92d982e96d346f550c7a7920a",
-    "README.md": "bb3754bbab7bccbdea02202e880890dc378fc004f9e6472df0cd9fa019763db0",
+    "README.md": "101cb6436618b807c9adc15540c20bae95d79719a09966a0ced90fc703120aeb",
     "CITATION.cff": "078e48484c530c090ddffe15952e06b23d75635f1e039a11e2be5d1099bca4cb"
   },
   "companion": "PASS (49085 finite cases in 25 groups)",
   "gate": "4/4 PASS",
-  "remote": "L248 CPU12",
+  "manuscript_tex_sha256": "9f4a1fc11bfe4f4677de0d25a04655604d5f7e3f3f13878a5b05f525b17563b0",
   "cold_project_build": true,
   "dependencies_cached": true,
   "environment": "logs/environment.json",
@@ -86,8 +86,8 @@
       "version": "4.35.0"
     }
   },
-  "export_bytes": 195400041,
-  "export_sha256": "0cad196327c12135d1eec22b7704750dcdc7ceb9d60bf8acbe39b4d620252d50",
+  "export_bytes": 206735692,
+  "export_sha256": "d12557c2a7d24160da955b2a03b940b4394dd2ea83e3df3726a0aeb0293257e5",
   "export_declarations": 34603,
   "export_kinds": {
     "def": 7254,
@@ -135,15 +135,15 @@
     "Peiwei Wu"
   ],
   "corresponding_author": "Qian Peng <qianpeng@student.unimelb.edu.au>",
-  "revision": "L248",
-  "concept_doi": "10.5281/zenodo.25680540",
+  "equality_result": "SurfaceGap.couplingObstruction",
+  "strictness_from_couplings": false,
+  "uniform_surface_gap_verified": false,
   "conditional_theorems": [
     "SurfaceGap.strictMean",
     "SurfaceGap.terminalSlope",
-    "SurfaceGap.strictFromCouplings",
     "SurfaceGap.entropyMargin"
   ],
-  "scope_note": "The legacy unguarded premises force m = 1. The new strictness theorem requires local expansion only on equality pairs. The uniform entropy gap remains open in Lean.",
+  "scope_note": "For mean at most one half, the laws yield equality, a pair and an interval of deficient rise. The separate unguarded test forces mean one. The surface gap and fixed-width result remain outside the formalization.",
   "limitations": "SCOPE.md",
   "declaration_dependencies": {
     "SurfaceGap.IsKS": [
@@ -217,6 +217,11 @@
       "propext"
     ],
     "SurfaceGap.continueToOne": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.couplingObstruction": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -448,11 +453,6 @@
       "propext"
     ],
     "SurfaceGap.splitMass": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "SurfaceGap.strictFromCouplings": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -834,7 +834,7 @@
       "line": 60,
       "kind": "theorem"
     },
-    "SurfaceGap.strictFromCouplings": {
+    "SurfaceGap.couplingObstruction": {
       "module": "SurfaceGap.Selection",
       "line": 120,
       "kind": "theorem"
@@ -865,31 +865,27 @@
       "kind": "theorem"
     }
   },
+  "serialization": {
+    "exporter_sha256": "70b17d552782434908b3e3663433799df038d722b946fc5fee16e8829f80d830",
+    "records": 3623633,
+    "operation": "Add one space after each numeric field separator before both kernel replays.",
+    "identical_json_values": true,
+    "replay_sha256": "d12557c2a7d24160da955b2a03b940b4394dd2ea83e3df3726a0aeb0293257e5"
+  },
   "compressed_file": "SurfaceGap.ndjson.xz",
-  "compressed_sha256": "042a1e118b45788175057be8fffebe32559e9ddb2b736b227da9300ef3db601f",
-  "compressed_bytes": 24835204,
+  "compressed_sha256": "e3cca6a425c7fcfcc13363509efd84e66c0582aded11f85e7e53ce45394dcbfd",
+  "compressed_bytes": 24959608,
   "raw_export_removed": true,
-  "roundtrip_sha256": "0cad196327c12135d1eec22b7704750dcdc7ceb9d60bf8acbe39b4d620252d50",
+  "roundtrip_sha256": "d12557c2a7d24160da955b2a03b940b4394dd2ea83e3df3726a0aeb0293257e5",
   "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
   "stages": {
-    "companion": {
-      "command": [
-        "python3",
-        "-I",
-        "-B",
-        "reference/verify.py"
-      ],
-      "start": "2026-12-27T10:42:06+00:00",
-      "finish": "2026-12-27T10:42:09+00:00",
-      "exit_code": 0
-    },
     "version": {
       "command": [
         "lean",
         "--version"
       ],
-      "start": "2026-12-27T10:42:09+00:00",
-      "finish": "2026-12-27T10:42:09+00:00",
+      "start": "2026-12-27T15:11:47+00:00",
+      "finish": "2026-12-27T15:11:47+00:00",
       "exit_code": 0
     },
     "build": {
@@ -898,8 +894,8 @@
         "--wfail",
         "build"
       ],
-      "start": "2026-12-27T10:42:09+00:00",
-      "finish": "2026-12-27T10:42:43+00:00",
+      "start": "2026-12-27T15:11:47+00:00",
+      "finish": "2026-12-27T15:12:09+00:00",
       "exit_code": 0
     },
     "axioms": {
@@ -908,11 +904,14 @@
         "env",
         "lean",
         "-j",
-        "6",
-        "logs/Axioms.lean"
+        "4",
+        "-DwarningAsError=true",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "logs/Audit.lean"
       ],
-      "start": "2026-12-27T10:42:43+00:00",
-      "finish": "2026-12-27T10:42:56+00:00",
+      "start": "2026-12-27T15:12:09+00:00",
+      "finish": "2026-12-27T15:12:11+00:00",
       "exit_code": 0
     },
     "statements": {
@@ -921,11 +920,14 @@
         "env",
         "lean",
         "-j",
-        "6",
+        "4",
+        "-DwarningAsError=true",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
         "logs/Statements.lean"
       ],
-      "start": "2026-12-27T10:42:56+00:00",
-      "finish": "2026-12-27T10:42:59+00:00",
+      "start": "2026-12-27T15:12:11+00:00",
+      "finish": "2026-12-27T15:12:15+00:00",
       "exit_code": 0
     },
     "olean": {
@@ -936,8 +938,8 @@
         "--verbose",
         "SurfaceGap"
       ],
-      "start": "2026-12-27T10:42:59+00:00",
-      "finish": "2026-12-27T10:43:45+00:00",
+      "start": "2026-12-27T15:12:15+00:00",
+      "finish": "2026-12-27T15:12:36+00:00",
       "exit_code": 0
     },
     "export": {
@@ -962,6 +964,7 @@
         "SurfaceGap.contactRatio",
         "SurfaceGap.continueNearZero",
         "SurfaceGap.continueToOne",
+        "SurfaceGap.couplingObstruction",
         "SurfaceGap.cover",
         "SurfaceGap.coverSelf",
         "SurfaceGap.cylinderMass",
@@ -1009,7 +1012,6 @@
         "SurfaceGap.spectralMass",
         "SurfaceGap.spectralWindow",
         "SurfaceGap.splitMass",
-        "SurfaceGap.strictFromCouplings",
         "SurfaceGap.strictMean",
         "SurfaceGap.sumCost",
         "SurfaceGap.terminalSlope",
@@ -1020,8 +1022,8 @@
         "SurfaceGap.widthChoice",
         "SurfaceGap.wronskian"
       ],
-      "start": "2026-12-27T10:43:45+00:00",
-      "finish": "2026-12-27T10:44:16+00:00",
+      "start": "2026-12-27T15:12:36+00:00",
+      "finish": "2026-12-27T15:12:51+00:00",
       "exit_code": 0
     },
     "leanchecker-paranoid": {
@@ -1032,8 +1034,8 @@
         "--from-export",
         "SurfaceGap.ndjson"
       ],
-      "start": "2026-12-27T10:44:18+00:00",
-      "finish": "2026-12-27T10:45:40+00:00",
+      "start": "2026-12-27T15:13:26+00:00",
+      "finish": "2026-12-27T15:14:25+00:00",
       "exit_code": 0
     },
     "nanoda": {
@@ -1041,43 +1043,26 @@
         "nanoda_bin",
         "nanoda_config.json"
       ],
-      "start": "2026-12-27T10:45:41+00:00",
-      "finish": "2026-12-27T10:45:52+00:00",
+      "start": "2026-12-27T15:14:26+00:00",
+      "finish": "2026-12-27T15:14:35+00:00",
+      "exit_code": 0
+    },
+    "companion": {
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "reference/verify.py"
+      ],
+      "start": "2026-12-27T15:14:35+00:00",
+      "finish": "2026-12-27T15:14:38+00:00",
       "exit_code": 0
     }
   },
   "runtime": {
-    "hostname": "9de1001bcaeb",
-    "machine": "L248 CPU12",
-    "ssh_host": "redacted-remote-worker",
-    "affinity": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
-    ],
-    "nice": 15,
-    "LAKE_JOBS": "6",
-    "LEAN_NUM_THREADS": "6",
-    "RAYON_NUM_THREADS": "6",
-    "CUDA_VISIBLE_DEVICES": "",
-    "OMP_NUM_THREADS": "1",
-    "OPENBLAS_NUM_THREADS": "1",
-    "MKL_NUM_THREADS": "1",
-    "tool_sha256": {
-      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
-      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
-      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
-      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
-      "leanchecker-paranoid": "ca74d1e9a856149ed05acb600d8931a574dd9f465745beeaf93e3de7b7cbe274",
-      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
-    },
-    "mathlib_packages": "/root/lean_work/PUB103_AnosovSurface_Deep_L248/.lake/packages",
-    "package_commits": {
+    "platform": "Linux x86_64",
+    "python": "3.13.18",
+    "packages": {
       "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
       "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
       "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
@@ -1087,14 +1072,27 @@
       "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
       "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
       "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+    },
+    "threads": {
+      "LEAN_NUM_THREADS": 4,
+      "LAKE_JOBS": 4,
+      "RAYON_NUM_THREADS": 4
+    },
+    "tools_sha256": {
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "leanchecker-paranoid": "ca74d1e9a856149ed05acb600d8931a574dd9f465745beeaf93e3de7b7cbe274",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
     }
   },
   "files_sha256": {
     "LICENSE": "aacd8f21f8fc547d9c9cf0e57f397ffc1783bdaf9208d70520be6935ec930756",
-    "README.md": "bb3754bbab7bccbdea02202e880890dc378fc004f9e6472df0cd9fa019763db0",
-    "SCOPE.md": "e5594c4f122a9430027a3ed70f976190f473e8b6da1d6541624156b495f0bf1d",
+    "README.md": "59c62883748df79f5eef6aa0d4bfbc72d3090d003f62f0b51c0f7e338a3186bd",
+    "SCOPE.md": "2ef5141dd1d64ffc25f615673277ce6a7e6ff155cbcfcf5956fbc99dc0839f74",
     "SurfaceGap.lean": "79a97e2ecedea78fd2ea916a6b3ef75e76ad9ec570ab0a17ff30abf70edc0465",
-    "SurfaceGap.ndjson.xz": "042a1e118b45788175057be8fffebe32559e9ddb2b736b227da9300ef3db601f",
+    "SurfaceGap.ndjson.xz": "e3cca6a425c7fcfcc13363509efd84e66c0582aded11f85e7e53ce45394dcbfd",
     "SurfaceGap/Coupling.lean": "9cb0feee13bac2664750f2abc8d05cb73a41c30c47264c8fea09e011f4674a2d",
     "SurfaceGap/Dispersion.lean": "1259fd12f5e3ba6c03ed7de34f7a53ba1cee872c32ff8c72b1b5ba26fa2e94ea",
     "SurfaceGap/Endpoint.lean": "ec94cbf33633b6a41b01f8595db2dab5c817bbaee3304ae7fe969c2824ffafdd",
@@ -1104,44 +1102,46 @@
     "SurfaceGap/Finite.lean": "09b033bfab6abcd386b67ca1f3ea644e88cd607afe3d39d0255787ceff1876bf",
     "SurfaceGap/Geometry.lean": "8b61bebb839226bf0c01686e9f2d9257daae56c4280975c3c29f46fb2322ff82",
     "SurfaceGap/Jacobi.lean": "5b2ad8d9a0da3a393558cbbf1d944db3c7fd22f9395398b0161df560f5ef282d",
-    "SurfaceGap/Law.lean": "867ffd2800912e0fe5c10c95e2cf6dcdf9f97faa32556f99fb8a50e82dd3c11e",
+    "SurfaceGap/Law.lean": "0aaf96704bad393f45d33544bb6d6388389094e58c2f0e1a03c2cae980192742",
     "SurfaceGap/Moment.lean": "c4add1476d1dcfde4bd43bc44d81bd105231809c033f28f035f3cac8f3d278c8",
     "SurfaceGap/Rates.lean": "a976cc0a0cf38d488f314575b904baba7f1b622290824ad8ceb5949c35db9010",
-    "SurfaceGap/Rigidity.lean": "0e84f1e9f01cf4eca7bda54985f11dc0cad290c7c19b530384be98e80562f050",
-    "SurfaceGap/Selection.lean": "60de21ac39b8fa9609fe07a0003e8c661bc0e168abe66174de211b7460c0c41a",
+    "SurfaceGap/Rigidity.lean": "da742484a986ac5d2f511f7fb99acd3989f1db4e44aa2c116d15d7d169d1e440",
+    "SurfaceGap/Selection.lean": "61f9938d3dad3d8a7015b4c4a75525d496de7bf0fb6045339ab3724f369bddcc",
     "SurfaceGap/Spectral.lean": "553e3789d0fea253fdd7481c52a5dc8f2c0d8f4cae346279d3f222868f2a7550",
-    "audit_export.py": "34ce6b7976fe7c673bce4fd442b5784673bdfd102d5c60640fbd8936bb1696ce",
-    "check_bundle.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "audit_export.py": "12a9cd3d875a372cec4217f6f54eec746118cb855d83861ccd64a79abf80cecd",
+    "check_bundle.py": "2174c88602ebd92b618a85e74099531bf18aba3985462353f4d8dadafb2a3aee",
     "lake-manifest.json": "844e3b3e24d242342d0d833f990dd7e2ed39f31e955d580cbb9848ec15350cb8",
-    "lakefile.toml": "3d664bcae2b5c0a0e38c96850c99f9ac823b63f5a18c91034b50711a5e08aeb4",
+    "lakefile.toml": "0f2fe67f7ce96fb2f921b9edcef9dd54c1baccf086fc374fdc330ef194bd42be",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "logs/Axioms.lean": "044273c59d39477fdbce55409a557dad459be7f249e9a7c6ed972ff4ec04eddd",
-    "logs/Statements.lean": "e1af783065f7a71ae12a6a0e931b9e1c153df5b3b6abe9c06fc88aaf889618fe",
-    "logs/axioms.log": "ef0a0a7aa2820dba9c284b05b3058eae9722b4f1027688d953b9bd6b905eef60",
-    "logs/build.log": "c35053d680729177f4655e278afef10202b798bd5acc263cf64fccd4627bad72",
+    "logs/Audit.lean": "3929e3cf63bbe76ac71ea1b89522a31cef64c8fd1616f831fd5adc7a1fedd802",
+    "logs/Statements.lean": "71e026904112f01c1e61b0a3da6f536b32e0243d8814dd3c5aaf8b606586c9f5",
+    "logs/axioms.log": "f32632e9891544289dd6976891bccff1e64b8f089c0eb605e69a6d85e2a2a594",
+    "logs/build.log": "6b0bf603e453f1e1a0eeb8cda221349ea566b4f796456ca9d615f2a16d003128",
     "logs/companion.log": "4880701fe37765ef29688334bb9da613aff23dffd92e618c78710a88742559e6",
-    "logs/compressed.sha256": "c6c92e5915f0e8e0516764a1560d967335beab83aad35215465aec0196309590",
-    "logs/declarations.json": "40cb436c0dcf07218f2de0f1fbf477d6629bb59911c0714b6ffbb26a5f73179e",
-    "logs/dependencies.json": "522df5db5a4cc4336cdce80aa1383d6753435e4565b8fd449c580dd4a0f31449",
+    "logs/compressed.sha256": "f9181f4605ceb5580b47f1a41de31be51756d79df2c88877fac033c1411217c7",
+    "logs/declarations.json": "9afd23ecbaa91d69f378c9919e878e08d09294c359892bcee653b4875a290197",
+    "logs/dependencies.json": "70eab44b69841c64cd162bace625016fb7e4f8b5e01d084837b1530256d90af6",
     "logs/dependency_opaques.json": "c6e0863d231b46f5eeb4488c910a3d10454c0cb6646c55d13ef13a01027f636e",
-    "logs/environment.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/environment.json": "9d062cfac2fe609b53d44d4a943e967932a76a82f6cb4476d215367e3cc9d531",
     "logs/export.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "logs/export.sha256": "6da2fca41b9dfe18f3858edf5adc64c05e30dd7484ceb030dbf9e5c9019bd8d8",
-    "logs/inputs.json": "f6f5929f1adc2565306ae9a62e02d68740c287e8f0ca1179e802aa01746d1a87",
+    "logs/export.sha256": "2eb96665f184f47aa124c27bb224bad81fc3af57861a2f5a4c499ba534d45826",
+    "logs/inputs.json": "70ba43440f513af86d3d8ce3df22bec587aff059a219ea3a7bf503ba2e02f22b",
     "logs/leanchecker-paranoid.log": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
     "logs/nanoda.log": "bdbbb0c46461197ecbbb605d40577c6e5a516a40d4d6e9429f3d6fc6f382311a",
-    "logs/olean.log": "11d780334419bbd9f071fae7d9e617021279f2e5bb5b6662081356afbe5662b3",
-    "logs/roundtrip.sha256": "ef655d3a4f8378cb1b143a1440a78b70873d01e8d1a018326d30211065a51e12",
-    "logs/stages.json": "8e05f092a35fb24fa8821e2b9c6bd93fb9d4102667fca4f585706489279fa512",
-    "logs/statements.log": "980728aa0f0bea01d10b07c1b1c8cd83ffb890d819d8dc80502de37c1c0d2d94",
-    "logs/targets.txt": "4a62c3ad3d3aafdbf7f11660bc946d6aec259b8b2c36d0ced537a8d5bc707974",
+    "logs/olean.log": "876d0578086dfd849ab071d0ad2a1a921a55a3d47d6430722e766e91081fed13",
+    "logs/packaging.json": "a4e28290fbad34a265e75454c269d41f98bba59a0363fb812e823d0e0944bc4e",
+    "logs/roundtrip.sha256": "a91c37423fd948db5a4430ca3520f8da8176e3a624f7ca766543db0b3f38ef53",
+    "logs/serialization.json": "48d17c50145b6101c9a46d84339f06c9f7f7f128c25977e824d0e606a21f8e1e",
+    "logs/stages.json": "ff80e260c920ef5e51db8c7f6c45a39bd33e30d148930e12d3dea254aa2bbe14",
+    "logs/statements.log": "c3cec8a84c9d1ac78bde7b49f3855ccf354c437e3cb11ef464de2de72eccbac4",
+    "logs/targets.txt": "2aaf6eab47062e85571313e15a07548c77c66d9ba6d11b6b08703c40b7a6665f",
     "logs/version.log": "eb22144228dd41cd51a0c84af4f976cd0cef473102dcf99b60be756b11f2b95a",
-    "nanoda_config.json": "a18ace2d8bdf08cecec8faa5ba63a7898b47c6940820258dd194da20b63720dc",
+    "nanoda_config.json": "cdbf9ae18ae09fffa85ecaa1020b565a1644ce7ffa7627e891179822bfd92af0",
     "reference/manuscript.sha256": "25a9f71f1222f948afd78f7841f63e7ac62fa212c3e309ab51497799d3be0f3f",
     "reference/verify.py": "a50fed805cc78584dc6f6ba8418885f83fa034e92d982e96d346f550c7a7920a",
-    "seal.py": "052c1fb66618cab9df8abdb42789e8b219f2fecbf792b97bf0acfd8d70ac393a",
-    "verify_remote.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "verify_remote.sh": "0f0adf460b56c3afb6eedee63c6d9bedb43afd9bb395c48bb8f6e9b10c4f21d2"
+    "seal.py": "4f689edfac365ee87ed4dd29b3b6b45ba1c92bf3223f9181e0fa3a7589721aa4",
+    "verify_remote.py": "25e1dd6b1dd1e93eb271919b442cd30d6ebfb8b81c6df76af7081409813953f8",
+    "verify_remote.sh": "38310c45894475996a2f2136e06220e099b16b305fc26c9435fbb731534e0d64"
   },
   "manifest": "SHA256SUMS includes verification.json and all files in files_sha256"
 }

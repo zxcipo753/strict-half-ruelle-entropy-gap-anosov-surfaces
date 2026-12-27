@@ -41,8 +41,8 @@ theorem terminalSlope {f : ℝ → ℝ} {p q : ℝ}
 
 variable {Ω : Type*} [MeasurableSpace Ω]
 
-/-- A strict bound for fixed paths and fixed endpoint data. Saturation is
-an independent local hypothesis on the forward paths. -/
+/-- Diagnostic for the unguarded saturation test. Under these hypotheses
+`unguardedMean` in the rigidity module gives the stronger conclusion m = 1. -/
 theorem strictMean {μ : Measure Ω} [IsProbabilityMeasure μ] {m : ℝ}
     (f g : Ω → ℝ → ℝ) (p q : Ω → ℝ) (t : ℕ → ℝ)
     (fi : Integrable (fun w => f w 1) μ) (gi : Integrable (fun w => g w 1) μ)

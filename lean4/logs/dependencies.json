@@ -74,6 +74,11 @@
     "Quot.sound",
     "propext"
   ],
+  "SurfaceGap.couplingObstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "SurfaceGap.cover": [
     "Classical.choice",
     "Quot.sound",
@@ -301,11 +306,6 @@
     "propext"
   ],
   "SurfaceGap.splitMass": [
-    "Classical.choice",
-    "Quot.sound",
-    "propext"
-  ],
-  "SurfaceGap.strictFromCouplings": [
     "Classical.choice",
     "Quot.sound",
     "propext"

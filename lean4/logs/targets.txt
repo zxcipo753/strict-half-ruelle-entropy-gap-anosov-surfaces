@@ -13,6 +13,7 @@ SurfaceGap.componentGain
 SurfaceGap.contactRatio
 SurfaceGap.continueNearZero
 SurfaceGap.continueToOne
+SurfaceGap.couplingObstruction
 SurfaceGap.cover
 SurfaceGap.coverSelf
 SurfaceGap.cylinderMass
@@ -60,7 +61,6 @@ SurfaceGap.smoothHole
 SurfaceGap.spectralMass
 SurfaceGap.spectralWindow
 SurfaceGap.splitMass
-SurfaceGap.strictFromCouplings
 SurfaceGap.strictMean
 SurfaceGap.sumCost
 SurfaceGap.terminalSlope

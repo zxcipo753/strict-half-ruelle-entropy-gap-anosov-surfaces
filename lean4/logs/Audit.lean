@@ -16,6 +16,7 @@ import SurfaceGap
 #print axioms SurfaceGap.contactRatio
 #print axioms SurfaceGap.continueNearZero
 #print axioms SurfaceGap.continueToOne
+#print axioms SurfaceGap.couplingObstruction
 #print axioms SurfaceGap.cover
 #print axioms SurfaceGap.coverSelf
 #print axioms SurfaceGap.cylinderMass
@@ -63,7 +64,6 @@ import SurfaceGap
 #print axioms SurfaceGap.spectralMass
 #print axioms SurfaceGap.spectralWindow
 #print axioms SurfaceGap.splitMass
-#print axioms SurfaceGap.strictFromCouplings
 #print axioms SurfaceGap.strictMean
 #print axioms SurfaceGap.sumCost
 #print axioms SurfaceGap.terminalSlope

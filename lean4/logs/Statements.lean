@@ -16,6 +16,7 @@ import SurfaceGap
 #check SurfaceGap.contactRatio
 #check SurfaceGap.continueNearZero
 #check SurfaceGap.continueToOne
+#check SurfaceGap.couplingObstruction
 #check SurfaceGap.cover
 #check SurfaceGap.coverSelf
 #check SurfaceGap.cylinderMass
@@ -63,7 +64,6 @@ import SurfaceGap
 #check SurfaceGap.spectralMass
 #check SurfaceGap.spectralWindow
 #check SurfaceGap.splitMass
-#check SurfaceGap.strictFromCouplings
 #check SurfaceGap.strictMean
 #check SurfaceGap.sumCost
 #check SurfaceGap.terminalSlope

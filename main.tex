@@ -1529,45 +1529,13 @@ This proves the corollary.\end{proof}
 A scalar speed can normalize a determinant in higher dimensions without normalizing the individual expanding directions.
 The propagation of smoothness from an arc in Section~5.3 and the scalar sumset argument in Sections~7--8 both use that the expanding direction is one-dimensional.
 
-\newpage
-\section*{Formalization}
-The Lean~4 companion separates two steps in the equality argument.
-In the module \texttt{Selection}, \texttt{selectPair} assumes the path regularity, means, endpoint limits, Schur inequalities and short increment estimate of Section~3.
-If $m\le 1/2$, it proves $m=1/2$ and selects, in any prescribed event of full measure, a pair satisfying \eqref{eq:20} and \eqref{eq:21}.
-This selection uses no expansion hypothesis.
-
-In the module \texttt{Endpoint}, \texttt{continueNearZero} assumes the local saturation property used in Section~8.
-For a regular path with $f'_+(0)=p>0$, take $c_2=\min(p/2,1/2)$.
-If \eqref{eq:37} forces $f(a+\ell)-f(a)=\ell$ on every interval allowed by \eqref{eq:30}, the lemma gives arbitrarily small $a>0$ for which $f$ has slope one throughout $[a,1]$.
-This contradicts $f'_-(1)=1-p$ for the selected pair.
-
-The precise role of expansion in \texttt{strictFromCouplings} is worth recording.
-Write $H$ for all its hypotheses except \texttt{expand}, including the short joint laws, measure-preserving projections to the long probability space and the choice of a full-measure event.
-The hypothesis \texttt{expand} requires saturation only when $m=1/2$, for every regular pair in that event satisfying \eqref{eq:20} and \eqref{eq:21}.
-Thus
-\[
- H\ \Longrightarrow\ \bigl(\text{\texttt{expand}}\ \Longleftrightarrow\ m>1/2\bigr).
-\]
-Lean proves the forward implication inside the parentheses.
-The converse is immediate since $m>1/2$ makes the equality premise false.
-The construction of the semiclassical laws and the proof of saturation by porosity and additive expansion remain analytic.
-Neither the uniform gap in \eqref{eq:1} nor the fixed-width corollary is formalized in full.
-
-The companion also treats Jacobi identities, entropy rates for finite observations, finite fourth moments and translation estimates for bounded tests.
-Its 16 modules include the import module.
-The 72 named declarations comprise 63 theorems and nine definitions.
-The archived logs record four successful checks.
-The Lean build and module replay cover all 16 modules.
-Both \texttt{leanchecker-paranoid} and Nanoda accepted the same export, in which Nanoda checked $34{,}603$ declarations including dependencies.
-The only axioms in the export are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
-The separate Python script tests finite examples. The proof uses no numerical input.
+The accompanying script checks finite examples of the Jacobi identities, derivative counts, path constraints and sumset estimates. The proof uses no numerical input.
 
 \begin{samepage}
-\section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript preparation and editing.
+\section*{Acknowledgments}
+Qian Peng and Peiwei Wu conceived the research program, formulated the proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
 
 \end{samepage}
-\newpage
 \begingroup
 \small
 \begin{thebibliography}{DJN}

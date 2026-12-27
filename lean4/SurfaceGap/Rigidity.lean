@@ -17,7 +17,7 @@ theorem fullRise {f : ℝ → ℝ} {p : ℝ} (reg : Regular f)
 
 variable {Ω : Type*} [MeasurableSpace Ω]
 
-/-- The unguarded L224 assumptions force the maximal mean. In fact the
+/-- The unguarded saturation assumptions force the maximal mean. In fact the
 forward path is almost surely either zero or the identity before using
 the first short estimate. -/
 theorem unguardedMean {μ : Measure Ω} [IsProbabilityMeasure μ] {m : ℝ}

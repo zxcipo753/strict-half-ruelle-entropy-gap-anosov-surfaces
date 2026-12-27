@@ -114,10 +114,10 @@ theorem selectPair {μ : Measure Ω} [IsProbabilityMeasure μ] {m : ℝ}
       by rw [show 1 - p w = q w by linarith]; exact lim.2⟩
   linarith [integral_nonpos_of_ae sign]
 
-/-- Strictness from the actual short laws. The local expansion input is
-requested only at equality on the selected full-measure event, with both
-initial derivatives positive and the complementary terminal derivative. -/
-theorem strictFromCouplings {μ : Measure Ω} [IsProbabilityMeasure μ] {m : ℝ}
+/-- The short laws and a mean at most one half produce one pair and one
+interval on its forward path where the offset bounds hold but full rise fails.
+No expansion hypothesis is imposed on the event or the paths. -/
+theorem couplingObstruction {μ : Measure Ω} [IsProbabilityMeasure μ] {m : ℝ}
     (f g : Ω → ℝ → ℝ) (p q : Ω → ℝ) (t : ℕ → ℝ)
     (fi : Integrable (fun w => f w 1) μ) (gi : Integrable (fun w => g w 1) μ)
     (fm : (∫ w, f w 1 ∂μ) = m) (gm : (∫ w, g w 1 ∂μ) = m)
@@ -138,14 +138,15 @@ theorem strictFromCouplings {μ : Measure Ω} [IsProbabilityMeasure μ] {m : ℝ
     (law : ∀ n, (ν n).map (fun x => (front (f (A n x)) (t n), V n x)) =
       μ.map (fun w => (2*front (f w) (2*t n) - front (f w) (t n), front (f w) (t n))))
     (event : Set Ω) (full : ∀ᵐ w ∂μ, w ∈ event)
-    (expand : m = 1/2 → ∀ w ∈ event, Regular (f w) → Regular (g w) →
-      f w 1 + g w 1 = 1 → (∀ u ∈ Icc (0:ℝ) 1, g w u = u - f w 1 + f w (1-u)) →
-      0 < p w → Tendsto (front (f w)) (𝓝[>] 0) (𝓝 (p w)) →
-      Tendsto (front (g w)) (𝓝[>] 0) (𝓝 (p w)) →
-      Tendsto (back (f w)) (𝓝[>] 0) (𝓝 (1-p w)) →
-      Saturates (f w) (min (p w/2) (1/2))) :
-    1/2 < m := by
-  by_contra! low
+    (low : m ≤ 1/2) :
+    m = 1/2 ∧ ∃ w ∈ event, Regular (f w) ∧ Regular (g w) ∧
+      f w 1 + g w 1 = 1 ∧ (∀ u ∈ Icc (0:ℝ) 1, g w u = u - f w 1 + f w (1-u)) ∧
+      0 < p w ∧ Tendsto (front (f w)) (𝓝[>] 0) (𝓝 (p w)) ∧
+      Tendsto (front (g w)) (𝓝[>] 0) (𝓝 (p w)) ∧
+      Tendsto (back (f w)) (𝓝[>] 0) (𝓝 (1-p w)) ∧
+      ∃ a l : ℝ, 0 < l ∧ 2*l < a ∧ a + 5*l < 1 ∧
+        (∀ u ∈ Icc 0 l, min (p w/2) (1/2) * u ≤ f w (a+u) - f w a) ∧
+        f w (a+l) - f w a < l := by
   have pm : (∫ w, p w ∂μ) = m := by
     have conv := tendsto_integral_of_dominated_convergence (μ := μ)
       (F := fun n w => front (f w) (t n)) (f := p) (fun _ => 1)
@@ -167,7 +168,13 @@ theorem strictFromCouplings {μ : Measure Ω} [IsProbabilityMeasure μ] {m : ℝ
       obtain ⟨ui,ti,wi⟩ := integrable n
       exact ⟨ui,ti,wi,shortFromLaw _ _ _ (A n) (V n) m ui ti wi
         (means n).1 (means n).2 (ma n) (vi n) (ineq n) (law n)⟩) event full low
-  have sat := expand eq w hw hf hg sum rev pos df dg db
+  refine ⟨eq,w,hw,hf,hg,sum,rev,pos,df,dg,db,?_⟩
+  by_contra no
+  have sat : Saturates (f w) (min (p w/2) (1/2)) := by
+    intro a l hl ha hb offsets
+    have upper := hf.2.2.2 a (a+l) (by linarith) (by linarith) (by linarith)
+    refine le_antisymm (by linarith) (le_of_not_gt ?_)
+    exact fun fail => no ⟨a,l,hl,ha,hb,offsets,fail⟩
   have final := terminalSlope hf.1 hf.2.2.1 hf.2.2.2 df db pos sat
   linarith
 

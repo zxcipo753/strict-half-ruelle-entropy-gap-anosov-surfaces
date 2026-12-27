@@ -6,5 +6,5 @@
   "string_extension": true,
   "print_success_message": true,
   "pp_to_stdout": true,
-  "num_threads": 6
+  "num_threads": 4
 }

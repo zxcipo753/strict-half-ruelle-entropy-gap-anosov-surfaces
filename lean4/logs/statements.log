@@ -41,6 +41,50 @@ SurfaceGap.continueToOne {f : ℝ → ℝ} {c p : ℝ} (fc : Continuous f) (mono
   (upper : ∀ (x y : ℝ), 0 ≤ x → x ≤ y → y ≤ 1 → f y - f x ≤ y - x)
   (hp : Filter.Tendsto (fun t => (f t - f 0) / t) (nhdsWithin 0 (Set.Ioi 0)) (nhds p)) (cp : c < p) (ch : c ≤ 1 / 2)
   (sat : SurfaceGap.Saturates f c) : ∃ a ∈ Set.Ioo 0 1, ∀ y ∈ Set.Icc a 1, f y - f a = y - a
+SurfaceGap.couplingObstruction.{u_1, u_2} {Ω : Type u_1} {Λ : Type u_2} [MeasurableSpace Ω] [MeasurableSpace Λ]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {m : ℝ} (f g : Ω → ℝ → ℝ) (p q : Ω → ℝ)
+  (t : ℕ → ℝ) (fi : MeasureTheory.Integrable (fun w => f w 1) μ) (gi : MeasureTheory.Integrable (fun w => g w 1) μ)
+  (fm : ∫ (w : Ω), f w 1 ∂μ = m) (gm : ∫ (w : Ω), g w 1 ∂μ = m) (pi' : MeasureTheory.Integrable p μ)
+  (qi : MeasureTheory.Integrable q μ) (t0 : Filter.Tendsto t Filter.atTop (nhdsWithin 0 (Set.Ioi 0)))
+  (ts : ∀ (n : ℕ), 0 < t n ∧ 2 * t n < 1) (regular : ∀ᵐ (w : Ω) ∂μ, SurfaceGap.Regular (f w) ∧ SurfaceGap.Regular (g w))
+  (schur : ∀ᵐ (w : Ω) ∂μ, ∀ u ∈ Set.Icc 0 1, u ≤ g w u + f w 1 - f w (1 - u) ∧ u ≤ f w u + g w 1 - g w (1 - u))
+  (limits :
+    ∀ᵐ (w : Ω) ∂μ,
+      Filter.Tendsto (SurfaceGap.front (f w)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (p w)) ∧
+        Filter.Tendsto (SurfaceGap.back (f w)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (q w)))
+  (ν : ℕ → MeasureTheory.Measure Λ) [∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (ν n)] (A : ℕ → Λ → Ω)
+  (V : ℕ → Λ → ℝ)
+  (integrable :
+    ∀ (n : ℕ),
+      MeasureTheory.Integrable (fun w => SurfaceGap.front (f w) (t n)) μ ∧
+        MeasureTheory.Integrable (fun w => SurfaceGap.back (f w) (t n)) μ ∧
+          MeasureTheory.Integrable (fun w => SurfaceGap.front (f w) (2 * t n)) μ)
+  (means : ∀ (n : ℕ), ∫ (w : Ω), SurfaceGap.front (f w) (t n) ∂μ = m ∧ ∫ (w : Ω), SurfaceGap.back (f w) (t n) ∂μ = m)
+  (ma : ∀ (n : ℕ), MeasureTheory.MeasurePreserving (A n) (ν n) μ) (vi : ∀ (n : ℕ), MeasureTheory.Integrable (V n) (ν n))
+  (ineq : ∀ (n : ℕ), ∀ᵐ (x : Λ) ∂ν n, 1 ≤ V n x + SurfaceGap.back (f (A n x)) (t n))
+  (law :
+    ∀ (n : ℕ),
+      MeasureTheory.Measure.map (fun x => (SurfaceGap.front (f (A n x)) (t n), V n x)) (ν n) =
+        MeasureTheory.Measure.map
+          (fun w => (2 * SurfaceGap.front (f w) (2 * t n) - SurfaceGap.front (f w) (t n), SurfaceGap.front (f w) (t n)))
+          μ)
+  (event : Set Ω) (full : ∀ᵐ (w : Ω) ∂μ, w ∈ event) (low : m ≤ 1 / 2) :
+  m = 1 / 2 ∧
+    ∃ w ∈ event,
+      SurfaceGap.Regular (f w) ∧
+        SurfaceGap.Regular (g w) ∧
+          f w 1 + g w 1 = 1 ∧
+            (∀ u ∈ Set.Icc 0 1, g w u = u - f w 1 + f w (1 - u)) ∧
+              0 < p w ∧
+                Filter.Tendsto (SurfaceGap.front (f w)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (p w)) ∧
+                  Filter.Tendsto (SurfaceGap.front (g w)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (p w)) ∧
+                    Filter.Tendsto (SurfaceGap.back (f w)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (1 - p w)) ∧
+                      ∃ a l,
+                        0 < l ∧
+                          2 * l < a ∧
+                            a + 5 * l < 1 ∧
+                              (∀ u ∈ Set.Icc 0 l, min (p w / 2) (1 / 2) * u ≤ f w (a + u) - f w a) ∧
+                                f w (a + l) - f w a < l
 SurfaceGap.cover (s : ℝ) (A : Finset ℝ) : ℝ
 SurfaceGap.coverSelf (A : Finset ℝ) {s : ℝ} (hs : 0 ≤ s) : SurfaceGap.cover s A ≤ ↑A.card
 SurfaceGap.cylinderMass.{u_1} {Y : Type u_1} [MeasurableSpace Y] {μ : MeasureTheory.Measure Y}
@@ -269,47 +313,6 @@ SurfaceGap.spectralWindow.{u_1, u_2} {E : Type u_1} {I : Type u_2} [NormedAddCom
 SurfaceGap.splitMass.{u_1, u_2} {Y : Type u_1} [MeasurableSpace Y] {μ : MeasureTheory.Measure Y}
   [MeasureTheory.IsProbabilityMeasure μ] {J : Type u_2} [Fintype J] [MeasurableSpace J] [MeasurableSingletonClass J]
   {X : Y → J} (hx : Measurable X) {s : Set Y} (hs : MeasurableSet s) : ∑ j, μ.real (s ∩ {y | X y = j}) = μ.real s
-SurfaceGap.strictFromCouplings.{u_1, u_2} {Ω : Type u_1} {Λ : Type u_2} [MeasurableSpace Ω] [MeasurableSpace Λ]
-  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] {m : ℝ} (f g : Ω → ℝ → ℝ) (p q : Ω → ℝ)
-  (t : ℕ → ℝ) (fi : MeasureTheory.Integrable (fun w => f w 1) μ) (gi : MeasureTheory.Integrable (fun w => g w 1) μ)
-  (fm : ∫ (w : Ω), f w 1 ∂μ = m) (gm : ∫ (w : Ω), g w 1 ∂μ = m) (pi' : MeasureTheory.Integrable p μ)
-  (qi : MeasureTheory.Integrable q μ) (t0 : Filter.Tendsto t Filter.atTop (nhdsWithin 0 (Set.Ioi 0)))
-  (ts : ∀ (n : ℕ), 0 < t n ∧ 2 * t n < 1) (regular : ∀ᵐ (w : Ω) ∂μ, SurfaceGap.Regular (f w) ∧ SurfaceGap.Regular (g w))
-  (schur : ∀ᵐ (w : Ω) ∂μ, ∀ u ∈ Set.Icc 0 1, u ≤ g w u + f w 1 - f w (1 - u) ∧ u ≤ f w u + g w 1 - g w (1 - u))
-  (limits :
-    ∀ᵐ (w : Ω) ∂μ,
-      Filter.Tendsto (SurfaceGap.front (f w)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (p w)) ∧
-        Filter.Tendsto (SurfaceGap.back (f w)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (q w)))
-  (ν : ℕ → MeasureTheory.Measure Λ) [∀ (n : ℕ), MeasureTheory.IsProbabilityMeasure (ν n)] (A : ℕ → Λ → Ω)
-  (V : ℕ → Λ → ℝ)
-  (integrable :
-    ∀ (n : ℕ),
-      MeasureTheory.Integrable (fun w => SurfaceGap.front (f w) (t n)) μ ∧
-        MeasureTheory.Integrable (fun w => SurfaceGap.back (f w) (t n)) μ ∧
-          MeasureTheory.Integrable (fun w => SurfaceGap.front (f w) (2 * t n)) μ)
-  (means : ∀ (n : ℕ), ∫ (w : Ω), SurfaceGap.front (f w) (t n) ∂μ = m ∧ ∫ (w : Ω), SurfaceGap.back (f w) (t n) ∂μ = m)
-  (ma : ∀ (n : ℕ), MeasureTheory.MeasurePreserving (A n) (ν n) μ) (vi : ∀ (n : ℕ), MeasureTheory.Integrable (V n) (ν n))
-  (ineq : ∀ (n : ℕ), ∀ᵐ (x : Λ) ∂ν n, 1 ≤ V n x + SurfaceGap.back (f (A n x)) (t n))
-  (law :
-    ∀ (n : ℕ),
-      MeasureTheory.Measure.map (fun x => (SurfaceGap.front (f (A n x)) (t n), V n x)) (ν n) =
-        MeasureTheory.Measure.map
-          (fun w => (2 * SurfaceGap.front (f w) (2 * t n) - SurfaceGap.front (f w) (t n), SurfaceGap.front (f w) (t n)))
-          μ)
-  (event : Set Ω) (full : ∀ᵐ (w : Ω) ∂μ, w ∈ event)
-  (expand :
-    m = 1 / 2 →
-      ∀ w ∈ event,
-        SurfaceGap.Regular (f w) →
-          SurfaceGap.Regular (g w) →
-            f w 1 + g w 1 = 1 →
-              (∀ u ∈ Set.Icc 0 1, g w u = u - f w 1 + f w (1 - u)) →
-                0 < p w →
-                  Filter.Tendsto (SurfaceGap.front (f w)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (p w)) →
-                    Filter.Tendsto (SurfaceGap.front (g w)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (p w)) →
-                      Filter.Tendsto (SurfaceGap.back (f w)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (1 - p w)) →
-                        SurfaceGap.Saturates (f w) (min (p w / 2) (1 / 2))) :
-  1 / 2 < m
 SurfaceGap.strictMean.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
   [MeasureTheory.IsProbabilityMeasure μ] {m : ℝ} (f g : Ω → ℝ → ℝ) (p q : Ω → ℝ) (t : ℕ → ℝ)
   (fi : MeasureTheory.Integrable (fun w => f w 1) μ) (gi : MeasureTheory.Integrable (fun w => g w 1) μ)
