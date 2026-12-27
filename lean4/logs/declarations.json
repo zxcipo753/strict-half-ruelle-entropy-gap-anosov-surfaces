@@ -1,0 +1,362 @@
+{
+  "SurfaceGap.reversal": {
+    "module": "SurfaceGap.Coupling",
+    "line": 12,
+    "kind": "theorem"
+  },
+  "SurfaceGap.longBound": {
+    "module": "SurfaceGap.Coupling",
+    "line": 22,
+    "kind": "theorem"
+  },
+  "SurfaceGap.shortEstimate": {
+    "module": "SurfaceGap.Coupling",
+    "line": 40,
+    "kind": "theorem"
+  },
+  "SurfaceGap.discrepancy": {
+    "module": "SurfaceGap.Coupling",
+    "line": 59,
+    "kind": "theorem"
+  },
+  "SurfaceGap.endpointMatch": {
+    "module": "SurfaceGap.Coupling",
+    "line": 67,
+    "kind": "theorem"
+  },
+  "SurfaceGap.orbitDispersion": {
+    "module": "SurfaceGap.Dispersion",
+    "line": 9,
+    "kind": "theorem"
+  },
+  "SurfaceGap.partnerPacking": {
+    "module": "SurfaceGap.Dispersion",
+    "line": 27,
+    "kind": "theorem"
+  },
+  "SurfaceGap.shortTransfer": {
+    "module": "SurfaceGap.Dispersion",
+    "line": 51,
+    "kind": "theorem"
+  },
+  "SurfaceGap.Saturates": {
+    "module": "SurfaceGap.Endpoint",
+    "line": 13,
+    "kind": "def"
+  },
+  "SurfaceGap.continueNearZero": {
+    "module": "SurfaceGap.Endpoint",
+    "line": 19,
+    "kind": "theorem"
+  },
+  "SurfaceGap.continueToOne": {
+    "module": "SurfaceGap.Endpoint",
+    "line": 88,
+    "kind": "theorem"
+  },
+  "SurfaceGap.codeCount": {
+    "module": "SurfaceGap.Entropy",
+    "line": 12,
+    "kind": "theorem"
+  },
+  "SurfaceGap.orbitName": {
+    "module": "SurfaceGap.Entropy",
+    "line": 34,
+    "kind": "def"
+  },
+  "SurfaceGap.blockEntropy": {
+    "module": "SurfaceGap.Entropy",
+    "line": 37,
+    "kind": "def"
+  },
+  "SurfaceGap.IsKS": {
+    "module": "SurfaceGap.Entropy",
+    "line": 42,
+    "kind": "def"
+  },
+  "SurfaceGap.measurableName": {
+    "module": "SurfaceGap.Entropy",
+    "line": 48,
+    "kind": "theorem"
+  },
+  "SurfaceGap.cylinderMass": {
+    "module": "SurfaceGap.Entropy",
+    "line": 52,
+    "kind": "theorem"
+  },
+  "SurfaceGap.tubeBound": {
+    "module": "SurfaceGap.Entropy",
+    "line": 61,
+    "kind": "theorem"
+  },
+  "SurfaceGap.jointEntropyLe": {
+    "module": "SurfaceGap.Entropy",
+    "line": 84,
+    "kind": "theorem"
+  },
+  "SurfaceGap.splitMass": {
+    "module": "SurfaceGap.Entropy",
+    "line": 114,
+    "kind": "theorem"
+  },
+  "SurfaceGap.blockEntropySubadditive": {
+    "module": "SurfaceGap.Entropy",
+    "line": 125,
+    "kind": "theorem"
+  },
+  "SurfaceGap.cover": {
+    "module": "SurfaceGap.Expansion",
+    "line": 11,
+    "kind": "def"
+  },
+  "SurfaceGap.coverSelf": {
+    "module": "SurfaceGap.Expansion",
+    "line": 14,
+    "kind": "theorem"
+  },
+  "SurfaceGap.sumCost": {
+    "module": "SurfaceGap.Expansion",
+    "line": 18,
+    "kind": "def"
+  },
+  "SurfaceGap.fiberEntropy": {
+    "module": "SurfaceGap.Fibers",
+    "line": 10,
+    "kind": "theorem"
+  },
+  "SurfaceGap.nameComparison": {
+    "module": "SurfaceGap.Fibers",
+    "line": 54,
+    "kind": "theorem"
+  },
+  "SurfaceGap.rateComparison": {
+    "module": "SurfaceGap.Fibers",
+    "line": 82,
+    "kind": "theorem"
+  },
+  "SurfaceGap.widthChoice": {
+    "module": "SurfaceGap.Finite",
+    "line": 9,
+    "kind": "theorem"
+  },
+  "SurfaceGap.componentGain": {
+    "module": "SurfaceGap.Finite",
+    "line": 31,
+    "kind": "theorem"
+  },
+  "SurfaceGap.alignment": {
+    "module": "SurfaceGap.Finite",
+    "line": 60,
+    "kind": "theorem"
+  },
+  "SurfaceGap.contactRatio": {
+    "module": "SurfaceGap.Finite",
+    "line": 80,
+    "kind": "theorem"
+  },
+  "SurfaceGap.phaseCritical": {
+    "module": "SurfaceGap.Finite",
+    "line": 83,
+    "kind": "theorem"
+  },
+  "SurfaceGap.shearCancel": {
+    "module": "SurfaceGap.Finite",
+    "line": 90,
+    "kind": "theorem"
+  },
+  "SurfaceGap.scales": {
+    "module": "SurfaceGap.Finite",
+    "line": 95,
+    "kind": "theorem"
+  },
+  "SurfaceGap.partner": {
+    "module": "SurfaceGap.Finite",
+    "line": 99,
+    "kind": "theorem"
+  },
+  "SurfaceGap.wronskian": {
+    "module": "SurfaceGap.Geometry",
+    "line": 9,
+    "kind": "theorem"
+  },
+  "SurfaceGap.jacobiOrder": {
+    "module": "SurfaceGap.Geometry",
+    "line": 29,
+    "kind": "theorem"
+  },
+  "SurfaceGap.rectanglePhase": {
+    "module": "SurfaceGap.Geometry",
+    "line": 55,
+    "kind": "theorem"
+  },
+  "SurfaceGap.smoothHole": {
+    "module": "SurfaceGap.Geometry",
+    "line": 74,
+    "kind": "theorem"
+  },
+  "SurfaceGap.verticalCone": {
+    "module": "SurfaceGap.Jacobi",
+    "line": 12,
+    "kind": "theorem"
+  },
+  "SurfaceGap.riccati": {
+    "module": "SurfaceGap.Jacobi",
+    "line": 18,
+    "kind": "theorem"
+  },
+  "SurfaceGap.logGap": {
+    "module": "SurfaceGap.Jacobi",
+    "line": 27,
+    "kind": "theorem"
+  },
+  "SurfaceGap.balanced": {
+    "module": "SurfaceGap.Jacobi",
+    "line": 39,
+    "kind": "theorem"
+  },
+  "SurfaceGap.rayGrowth": {
+    "module": "SurfaceGap.Jacobi",
+    "line": 53,
+    "kind": "theorem"
+  },
+  "SurfaceGap.mixedCoefficient": {
+    "module": "SurfaceGap.Jacobi",
+    "line": 70,
+    "kind": "theorem"
+  },
+  "SurfaceGap.front": {
+    "module": "SurfaceGap.Law",
+    "line": 9,
+    "kind": "def"
+  },
+  "SurfaceGap.back": {
+    "module": "SurfaceGap.Law",
+    "line": 10,
+    "kind": "def"
+  },
+  "SurfaceGap.Regular": {
+    "module": "SurfaceGap.Law",
+    "line": 12,
+    "kind": "def"
+  },
+  "SurfaceGap.quotientBounds": {
+    "module": "SurfaceGap.Law",
+    "line": 16,
+    "kind": "theorem"
+  },
+  "SurfaceGap.terminalSlope": {
+    "module": "SurfaceGap.Law",
+    "line": 25,
+    "kind": "theorem"
+  },
+  "SurfaceGap.strictMean": {
+    "module": "SurfaceGap.Law",
+    "line": 46,
+    "kind": "theorem"
+  },
+  "SurfaceGap.fourthExpansion": {
+    "module": "SurfaceGap.Moment",
+    "line": 14,
+    "kind": "theorem"
+  },
+  "SurfaceGap.momentPartners": {
+    "module": "SurfaceGap.Moment",
+    "line": 35,
+    "kind": "theorem"
+  },
+  "SurfaceGap.richCover": {
+    "module": "SurfaceGap.Moment",
+    "line": 62,
+    "kind": "theorem"
+  },
+  "SurfaceGap.richGraph": {
+    "module": "SurfaceGap.Moment",
+    "line": 105,
+    "kind": "theorem"
+  },
+  "SurfaceGap.blockNonnegative": {
+    "module": "SurfaceGap.Rates",
+    "line": 10,
+    "kind": "theorem"
+  },
+  "SurfaceGap.rateLimit": {
+    "module": "SurfaceGap.Rates",
+    "line": 17,
+    "kind": "theorem"
+  },
+  "SurfaceGap.eventualBudget": {
+    "module": "SurfaceGap.Rates",
+    "line": 31,
+    "kind": "theorem"
+  },
+  "SurfaceGap.entropyMargin": {
+    "module": "SurfaceGap.Rates",
+    "line": 40,
+    "kind": "theorem"
+  },
+  "SurfaceGap.codingCost": {
+    "module": "SurfaceGap.Rates",
+    "line": 61,
+    "kind": "theorem"
+  },
+  "SurfaceGap.fullRise": {
+    "module": "SurfaceGap.Rigidity",
+    "line": 7,
+    "kind": "theorem"
+  },
+  "SurfaceGap.unguardedMean": {
+    "module": "SurfaceGap.Rigidity",
+    "line": 23,
+    "kind": "theorem"
+  },
+  "SurfaceGap.marginalIntegral": {
+    "module": "SurfaceGap.Selection",
+    "line": 10,
+    "kind": "theorem"
+  },
+  "SurfaceGap.shortFromLaw": {
+    "module": "SurfaceGap.Selection",
+    "line": 18,
+    "kind": "theorem"
+  },
+  "SurfaceGap.reverseDerivative": {
+    "module": "SurfaceGap.Selection",
+    "line": 46,
+    "kind": "theorem"
+  },
+  "SurfaceGap.selectPair": {
+    "module": "SurfaceGap.Selection",
+    "line": 60,
+    "kind": "theorem"
+  },
+  "SurfaceGap.strictFromCouplings": {
+    "module": "SurfaceGap.Selection",
+    "line": 120,
+    "kind": "theorem"
+  },
+  "SurfaceGap.spectralMass": {
+    "module": "SurfaceGap.Spectral",
+    "line": 10,
+    "kind": "theorem"
+  },
+  "SurfaceGap.residualVariance": {
+    "module": "SurfaceGap.Spectral",
+    "line": 20,
+    "kind": "theorem"
+  },
+  "SurfaceGap.spectralWindow": {
+    "module": "SurfaceGap.Spectral",
+    "line": 35,
+    "kind": "theorem"
+  },
+  "SurfaceGap.orbitResidual": {
+    "module": "SurfaceGap.Spectral",
+    "line": 54,
+    "kind": "theorem"
+  },
+  "SurfaceGap.translatedTest": {
+    "module": "SurfaceGap.Spectral",
+    "line": 68,
+    "kind": "theorem"
+  }
+}

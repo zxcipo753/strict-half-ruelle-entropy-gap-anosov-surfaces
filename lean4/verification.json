@@ -1,0 +1,1147 @@
+{
+  "title": "A strict half-Ruelle entropy gap on closed Anosov surfaces",
+  "doi": "10.5281/zenodo.25680541",
+  "paper_complete": false,
+  "scope": "SCOPE.md",
+  "reference_sha256": {
+    "main.tex": "9f4a1fc11bfe4f4677de0d25a04655604d5f7e3f3f13878a5b05f525b17563b0",
+    "verify.py": "a50fed805cc78584dc6f6ba8418885f83fa034e92d982e96d346f550c7a7920a",
+    "README.md": "bb3754bbab7bccbdea02202e880890dc378fc004f9e6472df0cd9fa019763db0",
+    "CITATION.cff": "078e48484c530c090ddffe15952e06b23d75635f1e039a11e2be5d1099bca4cb"
+  },
+  "companion": "PASS (49085 finite cases in 25 groups)",
+  "gate": "4/4 PASS",
+  "remote": "L248 CPU12",
+  "cold_project_build": true,
+  "dependencies_cached": true,
+  "environment": "logs/environment.json",
+  "commands_and_exit_codes": "logs/stages.json",
+  "checks": {
+    "build": "PASS",
+    "olean": "PASS",
+    "leanchecker-paranoid": "PASS",
+    "nanoda": "PASS"
+  },
+  "gate_logs": [
+    "logs/build.log",
+    "logs/olean.log",
+    "logs/leanchecker-paranoid.log",
+    "logs/nanoda.log"
+  ],
+  "warning_count": 0,
+  "modules_replayed": [
+    "SurfaceGap",
+    "SurfaceGap.Coupling",
+    "SurfaceGap.Dispersion",
+    "SurfaceGap.Endpoint",
+    "SurfaceGap.Entropy",
+    "SurfaceGap.Expansion",
+    "SurfaceGap.Fibers",
+    "SurfaceGap.Finite",
+    "SurfaceGap.Geometry",
+    "SurfaceGap.Jacobi",
+    "SurfaceGap.Law",
+    "SurfaceGap.Moment",
+    "SurfaceGap.Rates",
+    "SurfaceGap.Rigidity",
+    "SurfaceGap.Selection",
+    "SurfaceGap.Spectral"
+  ],
+  "named_roots": 72,
+  "source_kinds": {
+    "theorem": 63,
+    "def": 9
+  },
+  "axiom_reports": 72,
+  "exported_root_kinds": {
+    "def": 9,
+    "thm": 63
+  },
+  "axiom_allowlist": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "export_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "project_axiom_count": 0,
+  "warning_as_error": true,
+  "sorry_count": 0,
+  "admit_count": 0,
+  "custom_axioms": [],
+  "native_decide_count": 0,
+  "export_metadata": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "version": "4.35.0"
+    }
+  },
+  "export_bytes": 195400041,
+  "export_sha256": "0cad196327c12135d1eec22b7704750dcdc7ceb9d60bf8acbe39b4d620252d50",
+  "export_declarations": 34603,
+  "export_kinds": {
+    "def": 7254,
+    "types": 786,
+    "ctors": 869,
+    "recs": 788,
+    "thm": 24872,
+    "axiom": 3,
+    "quot": 4,
+    "opaque": 27
+  },
+  "project_opaque_count": 0,
+  "dependency_opaques": [
+    "Asymptotics.wrapped._@.Mathlib.Analysis.Asymptotics.Defs.126441222._hygCtx._hyg.2",
+    "Asymptotics.wrapped._@.Mathlib.Analysis.Asymptotics.Defs.1401907169._hygCtx._hyg.2",
+    "Asymptotics.wrapped._@.Mathlib.Analysis.Asymptotics.Defs.2970832229._hygCtx._hyg.2",
+    "Complex.wrapped._@.Mathlib.Analysis.Complex.Exponential.867311647._hygCtx._hyg.2",
+    "Lean.opaqueId",
+    "MeasureTheory.L1.wrapped._@.Mathlib.MeasureTheory.Integral.Bochner.L1.1479606858._hygCtx._hyg.2",
+    "MeasureTheory.Measure.wrapped._@.Mathlib.MeasureTheory.Measure.Map.2681718712._hygCtx._hyg.8",
+    "MeasureTheory.wrapped._@.Mathlib.MeasureTheory.Integral.Bochner.Basic.266965040._hygCtx._hyg.8",
+    "MeasureTheory.wrapped._@.Mathlib.MeasureTheory.Integral.Lebesgue.Basic.3365958504._hygCtx._hyg.2",
+    "MeasureTheory.wrapped._@.Mathlib.MeasureTheory.Measure.MeasureSpaceDef.1555446310._hygCtx._hyg.8",
+    "NormedSpace.wrapped._@.Mathlib.Analysis.Normed.Algebra.Exponential.267156490._hygCtx._hyg.8",
+    "Real.wrapped._@.Mathlib.Basic.Real.Basic.1259013419._hygCtx._hyg.2",
+    "Real.wrapped._@.Mathlib.Basic.Real.Basic.1745762101._hygCtx._hyg.2",
+    "Real.wrapped._@.Mathlib.Basic.Real.Basic.2153608522._hygCtx._hyg.2",
+    "Real.wrapped._@.Mathlib.Basic.Real.Basic.2179732010._hygCtx._hyg.2",
+    "Real.wrapped._@.Mathlib.Basic.Real.Basic.3158186288._hygCtx._hyg.2",
+    "Real.wrapped._@.Mathlib.Basic.Real.Basic.326038627._hygCtx._hyg.2",
+    "Real.wrapped._@.Mathlib.Basic.Real.Basic.3335671075._hygCtx._hyg.2",
+    "Real.wrapped._@.Mathlib.Basic.Real.Basic.339334276._hygCtx._hyg.2",
+    "Real.wrapped._@.Mathlib.Basic.Real.Basic.4282658333._hygCtx._hyg.2",
+    "Real.wrapped._@.Mathlib.Basic.Real.Basic.6358291._hygCtx._hyg.2",
+    "String.Internal.append",
+    "wrapped._@.Mathlib.Algebra.BigOperators.Finprod.2417567597._hygCtx._hyg.8",
+    "wrapped._@.Mathlib.Analysis.Calculus.FDeriv.Defs.639413672._hygCtx._hyg.8",
+    "wrapped._@.Mathlib.Analysis.Calculus.TangentCone.Defs.1253705803._hygCtx._hyg.2",
+    "wrapped._@.Mathlib.Topology.Algebra.InfiniteSum.Defs.1210274395._hygCtx._hyg.25",
+    "wrapped._@.Mathlib.Topology.Defs.Filter.2998874748._hygCtx._hyg.2"
+  ],
+  "manuscript": 103,
+  "authors": [
+    "Qian Peng",
+    "Peiwei Wu"
+  ],
+  "corresponding_author": "Qian Peng <qianpeng@student.unimelb.edu.au>",
+  "revision": "L248",
+  "concept_doi": "10.5281/zenodo.25680540",
+  "conditional_theorems": [
+    "SurfaceGap.strictMean",
+    "SurfaceGap.terminalSlope",
+    "SurfaceGap.strictFromCouplings",
+    "SurfaceGap.entropyMargin"
+  ],
+  "scope_note": "The legacy unguarded premises force m = 1. The new strictness theorem requires local expansion only on equality pairs. The uniform entropy gap remains open in Lean.",
+  "limitations": "SCOPE.md",
+  "declaration_dependencies": {
+    "SurfaceGap.IsKS": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.Regular": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.Saturates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.alignment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.back": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.balanced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.blockEntropy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.blockEntropySubadditive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.blockNonnegative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.codeCount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.codingCost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.componentGain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.contactRatio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.continueNearZero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.continueToOne": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.coverSelf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.cylinderMass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.discrepancy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.endpointMatch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.entropyMargin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.eventualBudget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.fiberEntropy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.fourthExpansion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.front": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.fullRise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.jacobiOrder": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.jointEntropyLe": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.logGap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.longBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.marginalIntegral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.measurableName": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.mixedCoefficient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.momentPartners": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.nameComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.orbitDispersion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.orbitName": [],
+    "SurfaceGap.orbitResidual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.partner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.partnerPacking": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.phaseCritical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.quotientBounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.rateComparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.rateLimit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.rayGrowth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.rectanglePhase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.residualVariance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.reversal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.reverseDerivative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.riccati": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.richCover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.richGraph": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.scales": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.selectPair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.shearCancel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.shortEstimate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.shortFromLaw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.shortTransfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.smoothHole": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.spectralMass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.spectralWindow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.splitMass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.strictFromCouplings": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.strictMean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.sumCost": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.terminalSlope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.translatedTest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.tubeBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.unguardedMean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.verticalCone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.widthChoice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SurfaceGap.wronskian": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "export_roots": {
+    "SurfaceGap.reversal": {
+      "module": "SurfaceGap.Coupling",
+      "line": 12,
+      "kind": "theorem"
+    },
+    "SurfaceGap.longBound": {
+      "module": "SurfaceGap.Coupling",
+      "line": 22,
+      "kind": "theorem"
+    },
+    "SurfaceGap.shortEstimate": {
+      "module": "SurfaceGap.Coupling",
+      "line": 40,
+      "kind": "theorem"
+    },
+    "SurfaceGap.discrepancy": {
+      "module": "SurfaceGap.Coupling",
+      "line": 59,
+      "kind": "theorem"
+    },
+    "SurfaceGap.endpointMatch": {
+      "module": "SurfaceGap.Coupling",
+      "line": 67,
+      "kind": "theorem"
+    },
+    "SurfaceGap.orbitDispersion": {
+      "module": "SurfaceGap.Dispersion",
+      "line": 9,
+      "kind": "theorem"
+    },
+    "SurfaceGap.partnerPacking": {
+      "module": "SurfaceGap.Dispersion",
+      "line": 27,
+      "kind": "theorem"
+    },
+    "SurfaceGap.shortTransfer": {
+      "module": "SurfaceGap.Dispersion",
+      "line": 51,
+      "kind": "theorem"
+    },
+    "SurfaceGap.Saturates": {
+      "module": "SurfaceGap.Endpoint",
+      "line": 13,
+      "kind": "def"
+    },
+    "SurfaceGap.continueNearZero": {
+      "module": "SurfaceGap.Endpoint",
+      "line": 19,
+      "kind": "theorem"
+    },
+    "SurfaceGap.continueToOne": {
+      "module": "SurfaceGap.Endpoint",
+      "line": 88,
+      "kind": "theorem"
+    },
+    "SurfaceGap.codeCount": {
+      "module": "SurfaceGap.Entropy",
+      "line": 12,
+      "kind": "theorem"
+    },
+    "SurfaceGap.orbitName": {
+      "module": "SurfaceGap.Entropy",
+      "line": 34,
+      "kind": "def"
+    },
+    "SurfaceGap.blockEntropy": {
+      "module": "SurfaceGap.Entropy",
+      "line": 37,
+      "kind": "def"
+    },
+    "SurfaceGap.IsKS": {
+      "module": "SurfaceGap.Entropy",
+      "line": 42,
+      "kind": "def"
+    },
+    "SurfaceGap.measurableName": {
+      "module": "SurfaceGap.Entropy",
+      "line": 48,
+      "kind": "theorem"
+    },
+    "SurfaceGap.cylinderMass": {
+      "module": "SurfaceGap.Entropy",
+      "line": 52,
+      "kind": "theorem"
+    },
+    "SurfaceGap.tubeBound": {
+      "module": "SurfaceGap.Entropy",
+      "line": 61,
+      "kind": "theorem"
+    },
+    "SurfaceGap.jointEntropyLe": {
+      "module": "SurfaceGap.Entropy",
+      "line": 84,
+      "kind": "theorem"
+    },
+    "SurfaceGap.splitMass": {
+      "module": "SurfaceGap.Entropy",
+      "line": 114,
+      "kind": "theorem"
+    },
+    "SurfaceGap.blockEntropySubadditive": {
+      "module": "SurfaceGap.Entropy",
+      "line": 125,
+      "kind": "theorem"
+    },
+    "SurfaceGap.cover": {
+      "module": "SurfaceGap.Expansion",
+      "line": 11,
+      "kind": "def"
+    },
+    "SurfaceGap.coverSelf": {
+      "module": "SurfaceGap.Expansion",
+      "line": 14,
+      "kind": "theorem"
+    },
+    "SurfaceGap.sumCost": {
+      "module": "SurfaceGap.Expansion",
+      "line": 18,
+      "kind": "def"
+    },
+    "SurfaceGap.fiberEntropy": {
+      "module": "SurfaceGap.Fibers",
+      "line": 10,
+      "kind": "theorem"
+    },
+    "SurfaceGap.nameComparison": {
+      "module": "SurfaceGap.Fibers",
+      "line": 54,
+      "kind": "theorem"
+    },
+    "SurfaceGap.rateComparison": {
+      "module": "SurfaceGap.Fibers",
+      "line": 82,
+      "kind": "theorem"
+    },
+    "SurfaceGap.widthChoice": {
+      "module": "SurfaceGap.Finite",
+      "line": 9,
+      "kind": "theorem"
+    },
+    "SurfaceGap.componentGain": {
+      "module": "SurfaceGap.Finite",
+      "line": 31,
+      "kind": "theorem"
+    },
+    "SurfaceGap.alignment": {
+      "module": "SurfaceGap.Finite",
+      "line": 60,
+      "kind": "theorem"
+    },
+    "SurfaceGap.contactRatio": {
+      "module": "SurfaceGap.Finite",
+      "line": 80,
+      "kind": "theorem"
+    },
+    "SurfaceGap.phaseCritical": {
+      "module": "SurfaceGap.Finite",
+      "line": 83,
+      "kind": "theorem"
+    },
+    "SurfaceGap.shearCancel": {
+      "module": "SurfaceGap.Finite",
+      "line": 90,
+      "kind": "theorem"
+    },
+    "SurfaceGap.scales": {
+      "module": "SurfaceGap.Finite",
+      "line": 95,
+      "kind": "theorem"
+    },
+    "SurfaceGap.partner": {
+      "module": "SurfaceGap.Finite",
+      "line": 99,
+      "kind": "theorem"
+    },
+    "SurfaceGap.wronskian": {
+      "module": "SurfaceGap.Geometry",
+      "line": 9,
+      "kind": "theorem"
+    },
+    "SurfaceGap.jacobiOrder": {
+      "module": "SurfaceGap.Geometry",
+      "line": 29,
+      "kind": "theorem"
+    },
+    "SurfaceGap.rectanglePhase": {
+      "module": "SurfaceGap.Geometry",
+      "line": 55,
+      "kind": "theorem"
+    },
+    "SurfaceGap.smoothHole": {
+      "module": "SurfaceGap.Geometry",
+      "line": 74,
+      "kind": "theorem"
+    },
+    "SurfaceGap.verticalCone": {
+      "module": "SurfaceGap.Jacobi",
+      "line": 12,
+      "kind": "theorem"
+    },
+    "SurfaceGap.riccati": {
+      "module": "SurfaceGap.Jacobi",
+      "line": 18,
+      "kind": "theorem"
+    },
+    "SurfaceGap.logGap": {
+      "module": "SurfaceGap.Jacobi",
+      "line": 27,
+      "kind": "theorem"
+    },
+    "SurfaceGap.balanced": {
+      "module": "SurfaceGap.Jacobi",
+      "line": 39,
+      "kind": "theorem"
+    },
+    "SurfaceGap.rayGrowth": {
+      "module": "SurfaceGap.Jacobi",
+      "line": 53,
+      "kind": "theorem"
+    },
+    "SurfaceGap.mixedCoefficient": {
+      "module": "SurfaceGap.Jacobi",
+      "line": 70,
+      "kind": "theorem"
+    },
+    "SurfaceGap.front": {
+      "module": "SurfaceGap.Law",
+      "line": 9,
+      "kind": "def"
+    },
+    "SurfaceGap.back": {
+      "module": "SurfaceGap.Law",
+      "line": 10,
+      "kind": "def"
+    },
+    "SurfaceGap.Regular": {
+      "module": "SurfaceGap.Law",
+      "line": 12,
+      "kind": "def"
+    },
+    "SurfaceGap.quotientBounds": {
+      "module": "SurfaceGap.Law",
+      "line": 16,
+      "kind": "theorem"
+    },
+    "SurfaceGap.terminalSlope": {
+      "module": "SurfaceGap.Law",
+      "line": 25,
+      "kind": "theorem"
+    },
+    "SurfaceGap.strictMean": {
+      "module": "SurfaceGap.Law",
+      "line": 46,
+      "kind": "theorem"
+    },
+    "SurfaceGap.fourthExpansion": {
+      "module": "SurfaceGap.Moment",
+      "line": 14,
+      "kind": "theorem"
+    },
+    "SurfaceGap.momentPartners": {
+      "module": "SurfaceGap.Moment",
+      "line": 35,
+      "kind": "theorem"
+    },
+    "SurfaceGap.richCover": {
+      "module": "SurfaceGap.Moment",
+      "line": 62,
+      "kind": "theorem"
+    },
+    "SurfaceGap.richGraph": {
+      "module": "SurfaceGap.Moment",
+      "line": 105,
+      "kind": "theorem"
+    },
+    "SurfaceGap.blockNonnegative": {
+      "module": "SurfaceGap.Rates",
+      "line": 10,
+      "kind": "theorem"
+    },
+    "SurfaceGap.rateLimit": {
+      "module": "SurfaceGap.Rates",
+      "line": 17,
+      "kind": "theorem"
+    },
+    "SurfaceGap.eventualBudget": {
+      "module": "SurfaceGap.Rates",
+      "line": 31,
+      "kind": "theorem"
+    },
+    "SurfaceGap.entropyMargin": {
+      "module": "SurfaceGap.Rates",
+      "line": 40,
+      "kind": "theorem"
+    },
+    "SurfaceGap.codingCost": {
+      "module": "SurfaceGap.Rates",
+      "line": 61,
+      "kind": "theorem"
+    },
+    "SurfaceGap.fullRise": {
+      "module": "SurfaceGap.Rigidity",
+      "line": 7,
+      "kind": "theorem"
+    },
+    "SurfaceGap.unguardedMean": {
+      "module": "SurfaceGap.Rigidity",
+      "line": 23,
+      "kind": "theorem"
+    },
+    "SurfaceGap.marginalIntegral": {
+      "module": "SurfaceGap.Selection",
+      "line": 10,
+      "kind": "theorem"
+    },
+    "SurfaceGap.shortFromLaw": {
+      "module": "SurfaceGap.Selection",
+      "line": 18,
+      "kind": "theorem"
+    },
+    "SurfaceGap.reverseDerivative": {
+      "module": "SurfaceGap.Selection",
+      "line": 46,
+      "kind": "theorem"
+    },
+    "SurfaceGap.selectPair": {
+      "module": "SurfaceGap.Selection",
+      "line": 60,
+      "kind": "theorem"
+    },
+    "SurfaceGap.strictFromCouplings": {
+      "module": "SurfaceGap.Selection",
+      "line": 120,
+      "kind": "theorem"
+    },
+    "SurfaceGap.spectralMass": {
+      "module": "SurfaceGap.Spectral",
+      "line": 10,
+      "kind": "theorem"
+    },
+    "SurfaceGap.residualVariance": {
+      "module": "SurfaceGap.Spectral",
+      "line": 20,
+      "kind": "theorem"
+    },
+    "SurfaceGap.spectralWindow": {
+      "module": "SurfaceGap.Spectral",
+      "line": 35,
+      "kind": "theorem"
+    },
+    "SurfaceGap.orbitResidual": {
+      "module": "SurfaceGap.Spectral",
+      "line": 54,
+      "kind": "theorem"
+    },
+    "SurfaceGap.translatedTest": {
+      "module": "SurfaceGap.Spectral",
+      "line": 68,
+      "kind": "theorem"
+    }
+  },
+  "compressed_file": "SurfaceGap.ndjson.xz",
+  "compressed_sha256": "042a1e118b45788175057be8fffebe32559e9ddb2b736b227da9300ef3db601f",
+  "compressed_bytes": 24835204,
+  "raw_export_removed": true,
+  "roundtrip_sha256": "0cad196327c12135d1eec22b7704750dcdc7ceb9d60bf8acbe39b4d620252d50",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "stages": {
+    "companion": {
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "reference/verify.py"
+      ],
+      "start": "2026-12-27T10:42:06+00:00",
+      "finish": "2026-12-27T10:42:09+00:00",
+      "exit_code": 0
+    },
+    "version": {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "start": "2026-12-27T10:42:09+00:00",
+      "finish": "2026-12-27T10:42:09+00:00",
+      "exit_code": 0
+    },
+    "build": {
+      "command": [
+        "lake",
+        "--wfail",
+        "build"
+      ],
+      "start": "2026-12-27T10:42:09+00:00",
+      "finish": "2026-12-27T10:42:43+00:00",
+      "exit_code": 0
+    },
+    "axioms": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "6",
+        "logs/Axioms.lean"
+      ],
+      "start": "2026-12-27T10:42:43+00:00",
+      "finish": "2026-12-27T10:42:56+00:00",
+      "exit_code": 0
+    },
+    "statements": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "6",
+        "logs/Statements.lean"
+      ],
+      "start": "2026-12-27T10:42:56+00:00",
+      "finish": "2026-12-27T10:42:59+00:00",
+      "exit_code": 0
+    },
+    "olean": {
+      "command": [
+        "lake",
+        "env",
+        "leanchecker",
+        "--verbose",
+        "SurfaceGap"
+      ],
+      "start": "2026-12-27T10:42:59+00:00",
+      "finish": "2026-12-27T10:43:45+00:00",
+      "exit_code": 0
+    },
+    "export": {
+      "command": [
+        "lake",
+        "env",
+        "leanexport",
+        "SurfaceGap",
+        "--",
+        "SurfaceGap.IsKS",
+        "SurfaceGap.Regular",
+        "SurfaceGap.Saturates",
+        "SurfaceGap.alignment",
+        "SurfaceGap.back",
+        "SurfaceGap.balanced",
+        "SurfaceGap.blockEntropy",
+        "SurfaceGap.blockEntropySubadditive",
+        "SurfaceGap.blockNonnegative",
+        "SurfaceGap.codeCount",
+        "SurfaceGap.codingCost",
+        "SurfaceGap.componentGain",
+        "SurfaceGap.contactRatio",
+        "SurfaceGap.continueNearZero",
+        "SurfaceGap.continueToOne",
+        "SurfaceGap.cover",
+        "SurfaceGap.coverSelf",
+        "SurfaceGap.cylinderMass",
+        "SurfaceGap.discrepancy",
+        "SurfaceGap.endpointMatch",
+        "SurfaceGap.entropyMargin",
+        "SurfaceGap.eventualBudget",
+        "SurfaceGap.fiberEntropy",
+        "SurfaceGap.fourthExpansion",
+        "SurfaceGap.front",
+        "SurfaceGap.fullRise",
+        "SurfaceGap.jacobiOrder",
+        "SurfaceGap.jointEntropyLe",
+        "SurfaceGap.logGap",
+        "SurfaceGap.longBound",
+        "SurfaceGap.marginalIntegral",
+        "SurfaceGap.measurableName",
+        "SurfaceGap.mixedCoefficient",
+        "SurfaceGap.momentPartners",
+        "SurfaceGap.nameComparison",
+        "SurfaceGap.orbitDispersion",
+        "SurfaceGap.orbitName",
+        "SurfaceGap.orbitResidual",
+        "SurfaceGap.partner",
+        "SurfaceGap.partnerPacking",
+        "SurfaceGap.phaseCritical",
+        "SurfaceGap.quotientBounds",
+        "SurfaceGap.rateComparison",
+        "SurfaceGap.rateLimit",
+        "SurfaceGap.rayGrowth",
+        "SurfaceGap.rectanglePhase",
+        "SurfaceGap.residualVariance",
+        "SurfaceGap.reversal",
+        "SurfaceGap.reverseDerivative",
+        "SurfaceGap.riccati",
+        "SurfaceGap.richCover",
+        "SurfaceGap.richGraph",
+        "SurfaceGap.scales",
+        "SurfaceGap.selectPair",
+        "SurfaceGap.shearCancel",
+        "SurfaceGap.shortEstimate",
+        "SurfaceGap.shortFromLaw",
+        "SurfaceGap.shortTransfer",
+        "SurfaceGap.smoothHole",
+        "SurfaceGap.spectralMass",
+        "SurfaceGap.spectralWindow",
+        "SurfaceGap.splitMass",
+        "SurfaceGap.strictFromCouplings",
+        "SurfaceGap.strictMean",
+        "SurfaceGap.sumCost",
+        "SurfaceGap.terminalSlope",
+        "SurfaceGap.translatedTest",
+        "SurfaceGap.tubeBound",
+        "SurfaceGap.unguardedMean",
+        "SurfaceGap.verticalCone",
+        "SurfaceGap.widthChoice",
+        "SurfaceGap.wronskian"
+      ],
+      "start": "2026-12-27T10:43:45+00:00",
+      "finish": "2026-12-27T10:44:16+00:00",
+      "exit_code": 0
+    },
+    "leanchecker-paranoid": {
+      "command": [
+        "lake",
+        "env",
+        "leanchecker-paranoid",
+        "--from-export",
+        "SurfaceGap.ndjson"
+      ],
+      "start": "2026-12-27T10:44:18+00:00",
+      "finish": "2026-12-27T10:45:40+00:00",
+      "exit_code": 0
+    },
+    "nanoda": {
+      "command": [
+        "nanoda_bin",
+        "nanoda_config.json"
+      ],
+      "start": "2026-12-27T10:45:41+00:00",
+      "finish": "2026-12-27T10:45:52+00:00",
+      "exit_code": 0
+    }
+  },
+  "runtime": {
+    "hostname": "9de1001bcaeb",
+    "machine": "L248 CPU12",
+    "ssh_host": "redacted-remote-worker",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "nice": 15,
+    "LAKE_JOBS": "6",
+    "LEAN_NUM_THREADS": "6",
+    "RAYON_NUM_THREADS": "6",
+    "CUDA_VISIBLE_DEVICES": "",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "tool_sha256": {
+      "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+      "lake": "8ba83c98f76562d03b8dbc33f1057151ba6cbb121679dde76b2260ccc90495e1",
+      "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074",
+      "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+      "leanchecker-paranoid": "ca74d1e9a856149ed05acb600d8931a574dd9f465745beeaf93e3de7b7cbe274",
+      "nanoda_bin": "cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5"
+    },
+    "mathlib_packages": "/root/lean_work/PUB103_AnosovSurface_Deep_L248/.lake/packages",
+    "package_commits": {
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "plausible": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "LeanSearchClient": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "importGraph": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "proofwidgets": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "aesop": "4a174c490d8707121c4a9290800489f105d85e07",
+      "Qq": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "batteries": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "Cli": "c24fe6078c630e89b489bffe59b3e20ac30d12c8"
+    }
+  },
+  "files_sha256": {
+    "LICENSE": "aacd8f21f8fc547d9c9cf0e57f397ffc1783bdaf9208d70520be6935ec930756",
+    "README.md": "bb3754bbab7bccbdea02202e880890dc378fc004f9e6472df0cd9fa019763db0",
+    "SCOPE.md": "e5594c4f122a9430027a3ed70f976190f473e8b6da1d6541624156b495f0bf1d",
+    "SurfaceGap.lean": "79a97e2ecedea78fd2ea916a6b3ef75e76ad9ec570ab0a17ff30abf70edc0465",
+    "SurfaceGap.ndjson.xz": "042a1e118b45788175057be8fffebe32559e9ddb2b736b227da9300ef3db601f",
+    "SurfaceGap/Coupling.lean": "9cb0feee13bac2664750f2abc8d05cb73a41c30c47264c8fea09e011f4674a2d",
+    "SurfaceGap/Dispersion.lean": "1259fd12f5e3ba6c03ed7de34f7a53ba1cee872c32ff8c72b1b5ba26fa2e94ea",
+    "SurfaceGap/Endpoint.lean": "ec94cbf33633b6a41b01f8595db2dab5c817bbaee3304ae7fe969c2824ffafdd",
+    "SurfaceGap/Entropy.lean": "772ddfeb558ecff31a0dc9d364fad87e18faaaa513489581c2c277365cc109f2",
+    "SurfaceGap/Expansion.lean": "ea75558f81b2ad51fe70eea0d0146510fcfc7bc06f147843046224339d5ca77e",
+    "SurfaceGap/Fibers.lean": "27129d914e9b7008ead9a9341a625c53f72754bf3ed926535842b01e13b638d7",
+    "SurfaceGap/Finite.lean": "09b033bfab6abcd386b67ca1f3ea644e88cd607afe3d39d0255787ceff1876bf",
+    "SurfaceGap/Geometry.lean": "8b61bebb839226bf0c01686e9f2d9257daae56c4280975c3c29f46fb2322ff82",
+    "SurfaceGap/Jacobi.lean": "5b2ad8d9a0da3a393558cbbf1d944db3c7fd22f9395398b0161df560f5ef282d",
+    "SurfaceGap/Law.lean": "867ffd2800912e0fe5c10c95e2cf6dcdf9f97faa32556f99fb8a50e82dd3c11e",
+    "SurfaceGap/Moment.lean": "c4add1476d1dcfde4bd43bc44d81bd105231809c033f28f035f3cac8f3d278c8",
+    "SurfaceGap/Rates.lean": "a976cc0a0cf38d488f314575b904baba7f1b622290824ad8ceb5949c35db9010",
+    "SurfaceGap/Rigidity.lean": "0e84f1e9f01cf4eca7bda54985f11dc0cad290c7c19b530384be98e80562f050",
+    "SurfaceGap/Selection.lean": "60de21ac39b8fa9609fe07a0003e8c661bc0e168abe66174de211b7460c0c41a",
+    "SurfaceGap/Spectral.lean": "553e3789d0fea253fdd7481c52a5dc8f2c0d8f4cae346279d3f222868f2a7550",
+    "audit_export.py": "34ce6b7976fe7c673bce4fd442b5784673bdfd102d5c60640fbd8936bb1696ce",
+    "check_bundle.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lake-manifest.json": "844e3b3e24d242342d0d833f990dd7e2ed39f31e955d580cbb9848ec15350cb8",
+    "lakefile.toml": "3d664bcae2b5c0a0e38c96850c99f9ac823b63f5a18c91034b50711a5e08aeb4",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "logs/Axioms.lean": "044273c59d39477fdbce55409a557dad459be7f249e9a7c6ed972ff4ec04eddd",
+    "logs/Statements.lean": "e1af783065f7a71ae12a6a0e931b9e1c153df5b3b6abe9c06fc88aaf889618fe",
+    "logs/axioms.log": "ef0a0a7aa2820dba9c284b05b3058eae9722b4f1027688d953b9bd6b905eef60",
+    "logs/build.log": "c35053d680729177f4655e278afef10202b798bd5acc263cf64fccd4627bad72",
+    "logs/companion.log": "4880701fe37765ef29688334bb9da613aff23dffd92e618c78710a88742559e6",
+    "logs/compressed.sha256": "c6c92e5915f0e8e0516764a1560d967335beab83aad35215465aec0196309590",
+    "logs/declarations.json": "40cb436c0dcf07218f2de0f1fbf477d6629bb59911c0714b6ffbb26a5f73179e",
+    "logs/dependencies.json": "522df5db5a4cc4336cdce80aa1383d6753435e4565b8fd449c580dd4a0f31449",
+    "logs/dependency_opaques.json": "c6e0863d231b46f5eeb4488c910a3d10454c0cb6646c55d13ef13a01027f636e",
+    "logs/environment.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/export.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/export.sha256": "6da2fca41b9dfe18f3858edf5adc64c05e30dd7484ceb030dbf9e5c9019bd8d8",
+    "logs/inputs.json": "f6f5929f1adc2565306ae9a62e02d68740c287e8f0ca1179e802aa01746d1a87",
+    "logs/leanchecker-paranoid.log": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+    "logs/nanoda.log": "bdbbb0c46461197ecbbb605d40577c6e5a516a40d4d6e9429f3d6fc6f382311a",
+    "logs/olean.log": "11d780334419bbd9f071fae7d9e617021279f2e5bb5b6662081356afbe5662b3",
+    "logs/roundtrip.sha256": "ef655d3a4f8378cb1b143a1440a78b70873d01e8d1a018326d30211065a51e12",
+    "logs/stages.json": "8e05f092a35fb24fa8821e2b9c6bd93fb9d4102667fca4f585706489279fa512",
+    "logs/statements.log": "980728aa0f0bea01d10b07c1b1c8cd83ffb890d819d8dc80502de37c1c0d2d94",
+    "logs/targets.txt": "4a62c3ad3d3aafdbf7f11660bc946d6aec259b8b2c36d0ced537a8d5bc707974",
+    "logs/version.log": "eb22144228dd41cd51a0c84af4f976cd0cef473102dcf99b60be756b11f2b95a",
+    "nanoda_config.json": "a18ace2d8bdf08cecec8faa5ba63a7898b47c6940820258dd194da20b63720dc",
+    "reference/manuscript.sha256": "25a9f71f1222f948afd78f7841f63e7ac62fa212c3e309ab51497799d3be0f3f",
+    "reference/verify.py": "a50fed805cc78584dc6f6ba8418885f83fa034e92d982e96d346f550c7a7920a",
+    "seal.py": "052c1fb66618cab9df8abdb42789e8b219f2fecbf792b97bf0acfd8d70ac393a",
+    "verify_remote.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verify_remote.sh": "0f0adf460b56c3afb6eedee63c6d9bedb43afd9bb395c48bb8f6e9b10c4f21d2"
+  },
+  "manifest": "SHA256SUMS includes verification.json and all files in files_sha256"
+}

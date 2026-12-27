@@ -1,6 +1,7 @@
 cff-version: 1.2.0
-message: "Please cite the manuscript when using the results or the accompanying finite checks."
+message: "Please cite the manuscript when using the results, Lean 4 proofs or finite checks."
 type: software
+version: "1.1.0"
 title: "A strict half-Ruelle entropy gap on closed Anosov surfaces"
 authors:
   - given-names: "Qian"
@@ -24,4 +25,7 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0008-3096-1669"
   year: 2026
   month: 12
-doi: "10.5281/zenodo.25680541"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25680540"
+    description: "Concept DOI for all versions of the manuscript and its companion files."

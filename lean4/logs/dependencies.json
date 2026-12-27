@@ -1,0 +1,358 @@
+{
+  "SurfaceGap.IsKS": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.Regular": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.Saturates": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.alignment": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.back": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.balanced": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.blockEntropy": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.blockEntropySubadditive": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.blockNonnegative": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.codeCount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.codingCost": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.componentGain": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.contactRatio": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.continueNearZero": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.continueToOne": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.cover": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.coverSelf": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.cylinderMass": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.discrepancy": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.endpointMatch": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.entropyMargin": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.eventualBudget": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.fiberEntropy": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.fourthExpansion": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.front": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.fullRise": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.jacobiOrder": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.jointEntropyLe": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.logGap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.longBound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.marginalIntegral": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.measurableName": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.mixedCoefficient": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.momentPartners": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.nameComparison": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.orbitDispersion": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.orbitName": [],
+  "SurfaceGap.orbitResidual": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.partner": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.partnerPacking": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.phaseCritical": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.quotientBounds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.rateComparison": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.rateLimit": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.rayGrowth": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.rectanglePhase": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.residualVariance": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.reversal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.reverseDerivative": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.riccati": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.richCover": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.richGraph": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.scales": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.selectPair": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.shearCancel": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.shortEstimate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.shortFromLaw": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.shortTransfer": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.smoothHole": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.spectralMass": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.spectralWindow": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.splitMass": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.strictFromCouplings": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.strictMean": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.sumCost": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.terminalSlope": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.translatedTest": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.tubeBound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.unguardedMean": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.verticalCone": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.widthChoice": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "SurfaceGap.wronskian": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

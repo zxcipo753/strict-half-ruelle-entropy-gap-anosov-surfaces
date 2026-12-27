@@ -1,11 +1,11 @@
-Archive: https://doi.org/10.5281/zenodo.25680541 (Concept DOI: https://doi.org/10.5281/zenodo.25680540)
-
 # A strict half-Ruelle entropy gap on closed Anosov surfaces
 
 **Qian Peng and Peiwei Wu** · December 27, 2026  
 Correspondence [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au)
 
-[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Finite checks](verify.py) · [Citation metadata](CITATION.cff)
+**v1.1.0** adds a partial Lean 4 formalization. The theorem and corollary are unchanged from the [original manuscript, v1.0.0](https://doi.org/10.5281/zenodo.25680541).
+
+[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Lean scope](lean4/SCOPE.md) · [Finite checks](verify.py) · [Citation metadata](CITATION.cff)
 
 ## Result
 
@@ -34,16 +34,31 @@ An invariant measure can have full support and attain equality at half the Ruell
 
 The earlier [half-Ruelle bound on closed Anosov manifolds](https://doi.org/10.5281/zenodo.25679613) provides context. The paper derives the surface half bound directly. External inputs include the regularity theorem of Hurder and Katok, Shmerkin's inverse theorem and the expansion theorem of He.
 
+## What Lean proves
+
+The key distinction is between choosing a pair of paths and proving how those paths grow.
+
+* In [Selection](lean4/SurfaceGap/Selection.lean), `selectPair` assumes the path, mean, derivative and short increment hypotheses, including the two Schur inequalities. If $m \le 1/2$, it gives $m=1/2$ and finds a pair satisfying (20)–(21) in any prescribed event of full measure. It uses no saturation hypothesis.
+* In [Endpoint](lean4/SurfaceGap/Endpoint.lean), `continueNearZero` proves that local saturation forces a regular path with the stated positive initial derivative to have slope one on $[a,1]$ for arbitrarily small $a>0$. This rules out the terminal slope in (21).
+
+For `strictFromCouplings`, let $H$ denote all the hypotheses except `expand`. Then $H \Rightarrow (\mathrm{expand} \iff m>1/2)$. Lean proves the forward direction of the equivalence. In the reverse direction, the expansion condition holds vacuously because it applies only at equality. The couplings alone give no proof of strictness. Constructing the semiclassical laws and proving saturation remain part of the analytic argument. The uniform gap (1) and the fixed-width corollary are outside the formalization.
+
+The [archived report](lean4/verification.json) records four successful checks covering the Lean build, module replay, paranoid replay and Nanoda. The 16 modules include the import module. The [72 named roots](lean4/logs/statements.log) comprise 63 theorems and nine definitions. Nanoda checked 34,603 declarations including dependencies. The only [axioms](lean4/logs/axioms.log) are `propext`, `Classical.choice` and `Quot.sound`. The [scope notes](lean4/SCOPE.md) describe the additional geometric, spectral, entropy and finite fourth moment results and their hypotheses.
+
 ## Reproduction
 
-From the directory containing the five files, run
+Run these commands from the repository root on a clean copy.
 
 ~~~sh
 python3 -I -B verify.py
-tectonic --only-cached main.tex
+python3 -I -B verify_lean.py
+pdflatex -halt-on-error main.tex
+pdflatex -halt-on-error main.tex
 ~~~
 
-The first command uses only the Python standard library. The second requires a local Tectonic cache containing the LaTeX packages and Latin Modern fonts. The bibliography is included in the source.
+Both scripts use the Python standard library. The manuscript requires LaTeX with Latin Modern fonts and includes its bibliography.
+
+The [offline audit](verify_lean.py) checks the 53 manifest hashes, compares source locations and statements with the root inventory, decompresses the export, recounts declarations and checks the recorded axioms and replay logs. It does not rerun the kernels. The archived `lean4/check_bundle.py` and `lean4/verify_remote.py` files are empty, so use the root audit for integrity checks. The original reference hashes in `lean4/reference/manuscript.sha256` refer to the earlier manuscript.
 
 The deterministic verifier runs **49,085 finite cases in 25 groups**. It checks rational Jacobi and contact identities, time changes, finite couplings, derivative counts, fourth moments on Fourier grids, graph and covering bounds, and the small-width estimates on model inputs. The Fourier grid attains the order in (32) while failing (23). The mixed-curvature Jacobi example is local.
 

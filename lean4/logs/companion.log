@@ -1,0 +1,27 @@
+PASS Jacobi angle and one-signed vertical crossing 2788
+PASS balanced rates including equal-sign and zero slopes 1014
+PASS smooth mixed-sign Jacobi coefficient and Wronskian 244
+PASS two-interval Jacobi transfer and balanced conjugation 240
+PASS contact wedge signs and connection under relabeling 382
+PASS mixed log derivative and two-endpoint slope bounds 560
+PASS Riccati frame, clock, entropy, perturbations 1079
+PASS suspension clock reweighting and translated circle cuts 72
+PASS local variable curvature, Jacobi fields and resonant shear 420
+PASS constant component area and finite component mixtures 504
+PASS phase signs, Jacobians, energy band, arithmetic grids 619
+PASS symplectic jets and slope transport 160
+PASS shear series, dilation, product chart and affine removal 400
+PASS block probabilities, matching and coherent overlaps 2776
+PASS path reversal, paired excesses, short windows, minimum rule 10345
+PASS midpoint calculus, moments, reverse scales and continuation 1456
+PASS graph witnesses, triangle and doubling inequalities 16751
+PASS exact paired fourth moment at the Fourier grid obstruction 8
+PASS porous bands, inverse-theorem count and affine tests 324
+PASS centering, partial blocks and span exclusion 1140
+PASS stationary-phase derivative counts and Schur losses 2418
+PASS exhaustive aligned row restrictions before reversal 3172
+PASS dense edges, disjoint partner sets and packing 160
+PASS common translation of a whole test at small fixed width 128
+PASS component threshold and surviving uniform width 1925
+All 49085 finite cases passed in 25 groups.
+Analytic estimates, external theorems and the limit argument are outside this check.
