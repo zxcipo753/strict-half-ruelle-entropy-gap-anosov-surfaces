@@ -1,3 +1,5 @@
+Archive: https://doi.org/10.5281/zenodo.25680541 (Concept DOI: https://doi.org/10.5281/zenodo.25680540)
+
 # A strict half-Ruelle entropy gap on closed Anosov surfaces
 
 **Qian Peng and Peiwei Wu** · December 27, 2026  
